@@ -2,6 +2,7 @@
 
 - Add `read_elem()` and `write_elem()` for reading and writing single elements of H5AD files and Zarr stores (PR #582, issue #566).
 - Fix `read_h5ad()` and `read_zarr()` losing a whole element, e.g. all of `uns`, when one of its items can't be read. That item is now skipped with a warning naming it (PR #582, issue #583).
+- Preserve literal `"NA"` in one-dimensional Zarr `string-array` elements (issue #444). Older stores that put missing strings in these arrays as unmarked `"NA"` now also read those values as literal strings. Missing strings in `nullable-string-array` elements still use the mask.
 
 # anndataR 1.3.5
 

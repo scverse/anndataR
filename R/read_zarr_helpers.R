@@ -414,8 +414,11 @@ read_zarr_string_array <- function(store, name, version = "0.2.0", ...) {
 
   data <- Rarr::read_zarr_array(file.path(store, name))
 
-  # convert "NA" to NA (as in rhdf5:::.h5postProcessDataset)
-  data[data == "NA"] <- NA
+  # One-dimensional missing strings use a nullable-string-array mask. Keep
+  # decoding the legacy sentinel for character matrices and higher-rank arrays.
+  if (length(dim(data)) > 1L) {
+    data[data == "NA"] <- NA
+  }
 
   data
 }
