@@ -15,6 +15,8 @@ An \code{\link{InMemoryAnnData}} object with the same data as the input
 }
 \description{
 Convert another \code{AnnData} object to an \code{\link{InMemoryAnnData}} object
+through its \code{as_InMemoryAnnData()} method. HDF5- and Zarr-backed matrices
+are materialized into memory.
 }
 \examples{
 ad <- AnnData(
