@@ -36,6 +36,25 @@ HDF5AnnData <- R6::R6Class(
       }
     },
 
+    .sync_data_frame_indices = function(index, slot) {
+      file <- private$.hdf5_file
+      name <- hdf5_group_path(private$.group, slot)
+      file$open_and_defer_close()
+      if (!hdf5_path_exists(file, name) || !hdf5_is_group(file, name)) {
+        return(invisible(NULL))
+      }
+
+      for (key in read_h5ad_mapping_keys(file, name)) {
+        path <- hdf5_group_path(name, key)
+        if (identical(read_h5ad_encoding(file, path, required = FALSE)$type, "dataframe")) {
+          write_h5ad_data_frame_index(
+            index, file, path, private$.compression,
+            chunk_size = private$.chunk_size, stop_on_error = TRUE
+          )
+        }
+      }
+    },
+
     finalize = function() {
       self$close()
     }
@@ -234,13 +253,15 @@ HDF5AnnData <- R6::R6Class(
         private$.check_mode_writeable()
 
         # trackstatus: class=HDF5AnnData, feature=set_obs, status=done
-        private$.validate_obsvar_dataframe(value, "obs") |>
+        value <- private$.validate_obsvar_dataframe(value, "obs")
+        value |>
           write_h5ad_element(
             private$.hdf5_file,
             hdf5_group_path(private$.group, "obs"),
             private$.compression,
             chunk_size = private$.chunk_size
           )
+        private$.sync_data_frame_indices(rownames(value), "obsm")
       }
     },
     #' @field var See [AnnData-usage]
@@ -256,13 +277,15 @@ HDF5AnnData <- R6::R6Class(
         private$.check_mode_writeable()
 
         # trackstatus: class=HDF5AnnData, feature=set_var, status=done
-        private$.validate_obsvar_dataframe(value, "var") |>
+        value <- private$.validate_obsvar_dataframe(value, "var")
+        value |>
           write_h5ad_element(
             private$.hdf5_file,
             hdf5_group_path(private$.group, "var"),
             private$.compression,
             chunk_size = private$.chunk_size
           )
+        private$.sync_data_frame_indices(rownames(value), "varm")
       }
     },
     #' @field obs_names See [AnnData-usage]
@@ -285,6 +308,7 @@ HDF5AnnData <- R6::R6Class(
           private$.compression,
           chunk_size = private$.chunk_size
         )
+        private$.sync_data_frame_indices(value, "obsm")
       }
     },
     #' @field var_names See [AnnData-usage]
@@ -307,6 +331,7 @@ HDF5AnnData <- R6::R6Class(
           private$.compression,
           chunk_size = private$.chunk_size
         )
+        private$.sync_data_frame_indices(value, "varm")
       }
     },
     #' @field uns See [AnnData-usage]

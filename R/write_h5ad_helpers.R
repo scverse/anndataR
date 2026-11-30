@@ -815,7 +815,8 @@ write_h5ad_data_frame_index <- function(
   name,
   compression,
   chunk_size = "auto",
-  version = "0.2.0"
+  version = "0.2.0",
+  stop_on_error = FALSE
 ) {
   hdf5_file$open_and_defer_close()
 
@@ -828,6 +829,7 @@ write_h5ad_data_frame_index <- function(
     paste0(name, "/", index_name),
     compression,
     chunk_size = chunk_size,
+    stop_on_error = stop_on_error,
     force_array = TRUE
   )
 }
