@@ -35,6 +35,19 @@ bench_read <- function(h5ad_paths, iterations, x_types, zarr_paths) {
         iterations = iterations
       )
     )
+    # Open HDF5AnnData with delayed matrices
+    results <- c(
+      results,
+      run_one_benchmark(
+        name = paste0("read_HDF5Backed_", xt),
+        expr = quote({
+          ad <- read_h5ad(.path, as = "HDF5AnnData", backed = TRUE)
+          ad$close()
+        }),
+        setup = bquote(.path <- .(path)),
+        iterations = iterations
+      )
+    )
   }
 
   # Read from Zarr store

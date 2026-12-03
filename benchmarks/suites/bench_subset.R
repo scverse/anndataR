@@ -9,15 +9,18 @@ bench_subset <- function(h5ad_paths, iterations, zarr_paths) {
   results <- list()
   path <- h5ad_paths[["float_csparse"]]
 
-  for (backend in c("InMemoryAnnData", "HDF5AnnData", "ZarrAnnData")) {
+  for (backend in c("InMemoryAnnData", "HDF5AnnData", "HDF5Backed", "ZarrAnnData")) {
     short <- switch(
       backend,
       InMemoryAnnData = "InMemory",
       HDF5AnnData = "HDF5",
+      HDF5Backed = "HDF5Backed",
       ZarrAnnData = "Zarr"
     )
     ad <- if (backend == "ZarrAnnData") {
       read_zarr(zarr_paths[["float_csparse"]], as = "ZarrAnnData")
+    } else if (backend == "HDF5Backed") {
+      read_h5ad(path, as = "HDF5AnnData", backed = TRUE)
     } else {
       read_h5ad(path, as = backend)
     }
@@ -148,7 +151,7 @@ bench_subset <- function(h5ad_paths, iterations, zarr_paths) {
     )
 
     # Clean up (ZarrAnnData holds no persistent file handles)
-    if (backend == "HDF5AnnData") {
+    if (backend %in% c("HDF5AnnData", "HDF5Backed")) {
       ad$close()
     }
   }
