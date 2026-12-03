@@ -322,13 +322,14 @@ See \code{\link[=as_Seurat]{as_Seurat()}} for more details on the conversion
   \subsection{Arguments}{
     \if{html}{\out{<div class="arguments">}}
     \describe{
-      \item{\code{filename}}{Path to a new H5AD file. If \code{NULL}, copy into memory.}
+      \item{\code{filename}}{Path to a new H5AD file. If \code{NULL}, copy into memory.
+See \code{\link[=as_HDF5AnnData]{as_HDF5AnnData()}} for file requirements.}
     }
     \if{html}{\out{</div>}}
   }
   \subsection{Returns}{
-    An \link{InMemoryAnnData} object if \code{filename} is \code{NULL}, or an
-    \link{HDF5AnnData} object backed by the new file.
+    An \code{\link{InMemoryAnnData}} object if \code{filename} is \code{NULL}, or an
+\code{\link{HDF5AnnData}} object backed by the new file.
   }
 }
 

@@ -250,8 +250,9 @@ AbstractAnnData <- R6::R6Class(
     #' Copy the AnnData object.
     #'
     #' @param filename Path to a new H5AD file. If `NULL`, copy into memory.
-    #' @return An [InMemoryAnnData] object if `filename` is `NULL`, or an
-    #'   [HDF5AnnData] object backed by the new file.
+    #'   See [as_HDF5AnnData()] for file requirements.
+    #' @return An [`InMemoryAnnData`] object if `filename` is `NULL`, or an
+    #'   [`HDF5AnnData`] object backed by the new file.
     copy = function(filename = NULL) {
       if (is.null(filename)) {
         return(self$as_InMemoryAnnData())
