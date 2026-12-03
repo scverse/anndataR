@@ -426,8 +426,9 @@ hdf5_write_scalar <- function(
 #' @param value Value to write
 #' @param is_scalar Whether to use a scalar data space
 #' @param compression The compression to use when writing the element. Can be
-#'   one of `"none"`, `"gzip"` or `"lzf"`. Defaults to `"none"`. CURRENTLY NOT
-#'   IMPLEMENTED!
+#'   one of `"none"`, `"gzip"` or `"lzf"`. Defaults to `"none"`.
+#' @param chunk_size Target chunk size in bytes, `"auto"` to select it
+#'   automatically, or `NULL` for contiguous storage.
 #'
 #' @noRd
 hdf5_write_boolean_dataset <- function(
@@ -440,16 +441,7 @@ hdf5_write_boolean_dataset <- function(
 ) {
   # Based on https://stackoverflow.com/a/74653515/4384120
 
-  # TODO: Add compression
-  # nolint start
-  # dcpl <- rhdf5::H5Pcreate("H5P_DATASET_CREATE")
-  # on.exit(rhdf5::H5Pclose(dcpl), add = TRUE)
-  # if (compression == "gzip") {
-  #   rhdf5::H5Pset_deflate(dcpl, 6L) # 6 is a good default compression level
-  # } else if (compression == "lzf") {
-  #   rhdf5::H5Pset_lzf(dcpl, h5tid = tid)
-  # }
-  # nolint end
+  compression <- match.arg(compression)
 
   if (!is.null(dim(value))) {
     dims <- dim(value)
@@ -478,6 +470,18 @@ hdf5_write_boolean_dataset <- function(
   on.exit(rhdf5::H5Pclose(dcpl), add = TRUE)
   rhdf5::H5Pset_fill_time(dcpl, "H5D_FILL_TIME_ALLOC")
   rhdf5::H5Pset_obj_track_times(dcpl, FALSE)
+
+  if (!is_scalar && all(dims > 0L) && !is.null(chunk_size) &&
+      compression != "none") {
+    target_size <- if (identical(chunk_size, "auto")) NULL else chunk_size
+    chunk <- hdf5_auto_chunk(dims, "logical", target_size = target_size)
+    rhdf5::H5Pset_chunk(dcpl, chunk)
+    if (compression == "gzip") {
+      rhdf5::H5Pset_deflate(dcpl, 6L)
+    } else {
+      rhdf5::H5Pset_lzf(dcpl)
+    }
+  }
 
   # Create the dataset with this new datatype
   h5dataset <- rhdf5::H5Dcreate(
