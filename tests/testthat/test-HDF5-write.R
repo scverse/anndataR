@@ -130,6 +130,51 @@ test_that("Writing a logical matrix preserves its shape and values", {
   expect_equal(roundtrip, value)
 })
 
+test_that("Compressed H5AD boolean arrays round trip with the requested filters", {
+  value <- matrix(rep(c(TRUE, TRUE, FALSE), 10), nrow = 5, ncol = 6)
+
+  for (compression in c("gzip", "lzf")) {
+    name <- paste0("logical_", compression)
+    expect_no_error(
+      write_h5ad_element(value, hdf5_file, name, compression = compression)
+    )
+    expect_identical(read_h5ad_dense_array_base(hdf5_file, name), value)
+    hdf5_file$open_and_defer_close()
+    dataset <- rhdf5::H5Dopen(hdf5_file$handle, name)
+    properties <- rhdf5::H5Dget_create_plist(dataset)
+    filter <- rhdf5::H5Pget_filter(properties, 1L)
+    rhdf5::H5Pclose(properties)
+    rhdf5::H5Dclose(dataset)
+    expect_identical(filter[[1L]], switch(compression, gzip = 1L, lzf = 32000L))
+  }
+
+  expect_no_error(
+    write_h5ad_element(TRUE, hdf5_file, "logical_scalar", compression = "gzip")
+  )
+  expect_identical(read_h5ad_numeric_scalar(hdf5_file, "logical_scalar"), TRUE)
+
+  expect_no_error(
+    write_h5ad_element(logical(), hdf5_file, "logical_empty", compression = "gzip")
+  )
+  expect_identical(
+    read_h5ad_dense_array_base(hdf5_file, "logical_empty"),
+    array(logical(), dim = 0L)
+  )
+
+  expect_no_error(
+    write_h5ad_element(
+      value, hdf5_file, "logical_contiguous", compression = "gzip", chunk_size = NULL
+    )
+  )
+  expect_identical(read_h5ad_dense_array_base(hdf5_file, "logical_contiguous"), value)
+
+  nullable <- c(TRUE, NA, FALSE)
+  expect_no_error(
+    write_h5ad_element(nullable, hdf5_file, "logical_nullable", compression = "gzip")
+  )
+  expect_identical(read_h5ad_nullable_boolean(hdf5_file, "logical_nullable"), nullable)
+})
+
 test_that("Writing H5AD double matrices keeps NA and NaN", {
   value <- matrix(c(1.5, NA, NaN, 4), nrow = 2, ncol = 2)
 

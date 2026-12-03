@@ -428,7 +428,8 @@ hdf5_write_scalar <- function(
 #' @param compression The compression to use when writing the element. Can be
 #'   one of `"none"`, `"gzip"` or `"lzf"`. Defaults to `"none"`.
 #' @param chunk_size Target chunk size in bytes, `"auto"` to select it
-#'   automatically, or `NULL` for contiguous storage.
+#'   automatically, or `NULL` for contiguous storage. Only used for compressed
+#'   non-empty arrays.
 #'
 #' @noRd
 hdf5_write_boolean_dataset <- function(
@@ -606,6 +607,7 @@ hdf5_auto_chunk <- function(dims, storage_mode, target_size = NULL) {
     storage_mode,
     double = 8L,
     integer = 4L,
+    logical = 1L,
     character = 16L, # variable-length strings: rough estimate
     8L
   )
