@@ -10,6 +10,9 @@ Performance benchmarks for anndataR using [`bench::mark()`](https://bench.r-lib.
 install.packages(c("bench", "jsonlite", "reticulate"))
 ```
 
+The backed HDF5 benchmarks also require the Bioconductor packages
+`HDF5Array` and `DelayedArray`.
+
 **Python packages** (used to generate canonical test H5AD files via [dummy-anndata](https://pypi.org/project/dummy-anndata/)):
 
 ```bash
