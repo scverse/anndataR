@@ -535,7 +535,7 @@ write_zarr_string_scalar <- function(
   version = "0.2.0"
 ) {
   # Write scalar
-  zarr_write_compressed(store, name, value, compression, zarr_format)
+  write_zarr_scalar(store, name, value, compression, zarr_format)
 
   # Write attributes
   write_zarr_encoding(store, name, "string", version, zarr_format)
@@ -558,7 +558,7 @@ write_zarr_numeric_scalar <- function(
   version = "0.2.0"
 ) {
   # Write scalar
-  zarr_write_compressed(store, name, value, compression, zarr_format)
+  write_zarr_scalar(store, name, value, compression, zarr_format)
 
   # Write attributes
   write_zarr_encoding(store, name, "numeric-scalar", version, zarr_format)
@@ -789,20 +789,44 @@ zarr_write_compressed <- function(
   dims <- dim(value) %||% length(value)
   data <- array(data = value, dim = dims)
 
-  # TODO: Rarr warns that the chunks are larger than the array when a dimension
-  # is empty. Can be removed after
-  # https://github.com/Huber-group-EMBL/Rarr/pull/297 is released
-  handle_warnings <- if (any(dims == 0)) suppressWarnings else identity
-
   Rarr::write_zarr_array(
     data,
     zarr_array_path = file.path(store, name),
-    chunk_dim = ifelse(dims == 0, 1, dims),
-    order = if (length(dims) > 0) "C" else "F",
+    chunk_dim = dims,
     compressor = .get_compressor(compression),
     zarr_version = zarr_format
-  ) |>
-    handle_warnings()
+  )
+}
+
+write_zarr_scalar <- function(
+  store,
+  name,
+  value,
+  compression = c(
+    "zstd",
+    "gzip",
+    "blosc",
+    "lzma",
+    "bz2",
+    "zlib",
+    "lz4",
+    "none"
+  ),
+  zarr_format
+)
+{
+  Rarr::create_empty_zarr_array(
+    zarr_array_path = file.path(store, name),
+    dim = integer(0L),
+    chunk_dim = integer(0L),
+    compressor = .get_compressor(compression),
+    zarr_version = zarr_format
+  )
+  Rarr::update_zarr_array(
+    zarr_array_path = file.path(store, name),
+    x = value,
+    index = list(1L)
+  )
 }
 
 #' Get Zarr compressor
