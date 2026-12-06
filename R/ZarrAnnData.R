@@ -40,6 +40,25 @@ ZarrAnnData <- R6::R6Class(
           call = rlang::caller_env()
         )
       }
+    },
+
+    .sync_data_frame_indices = function(index, slot) {
+      store <- private$.zarrobj
+      if (!isTRUE(zarr_node_info(store, slot)$is_group)) {
+        return(invisible(NULL))
+      }
+
+      for (key in read_zarr_mapping_keys(store, slot)) {
+        path <- file.path(slot, key)
+        attrs <- Rarr::read_zarr_attributes(file.path(store, path))
+        if (identical(attrs[["encoding-type"]], "dataframe")) {
+          write_zarr_element(
+            index, store, file.path(path, attrs[["_index"]]),
+            private$.compression, private$.zarrformat,
+            stop_on_error = TRUE, force_array = TRUE
+          )
+        }
+      }
     }
   ),
   active = list(
@@ -219,13 +238,15 @@ ZarrAnnData <- R6::R6Class(
       } else {
         private$.check_writeable()
         # trackstatus: class=ZarrAnnData, feature=set_obs, status=done
-        private$.validate_obsvar_dataframe(value, "obs") |>
+        value <- private$.validate_obsvar_dataframe(value, "obs")
+        value |>
           write_zarr_element(
             private$.zarrobj,
             "obs",
             private$.compression,
             private$.zarrformat
           )
+        private$.sync_data_frame_indices(rownames(value), "obsm")
       }
     },
     #' @field var See [AnnData-usage]
@@ -238,13 +259,15 @@ ZarrAnnData <- R6::R6Class(
       } else {
         private$.check_writeable()
         # trackstatus: class=ZarrAnnData, feature=set_var, status=done
-        private$.validate_obsvar_dataframe(value, "var") |>
+        value <- private$.validate_obsvar_dataframe(value, "var")
+        value |>
           write_zarr_element(
             private$.zarrobj,
             "var",
             private$.compression,
             private$.zarrformat
           )
+        private$.sync_data_frame_indices(rownames(value), "varm")
       }
     },
     #' @field obs_names See [AnnData-usage]
