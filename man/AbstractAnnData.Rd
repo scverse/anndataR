@@ -68,6 +68,7 @@ Other AnnData classes:
     \item \href{#method-AbstractAnnData-uns_keys}{\code{AbstractAnnData$uns_keys()}}
     \item \href{#method-AbstractAnnData-as_SingleCellExperiment}{\code{AbstractAnnData$as_SingleCellExperiment()}}
     \item \href{#method-AbstractAnnData-as_Seurat}{\code{AbstractAnnData$as_Seurat()}}
+    \item \href{#method-AbstractAnnData-copy}{\code{AbstractAnnData$copy()}}
     \item \href{#method-AbstractAnnData-as_InMemoryAnnData}{\code{AbstractAnnData$as_InMemoryAnnData()}}
     \item \href{#method-AbstractAnnData-as_ReticulateAnnData}{\code{AbstractAnnData$as_ReticulateAnnData()}}
     \item \href{#method-AbstractAnnData-as_HDF5AnnData}{\code{AbstractAnnData$as_HDF5AnnData()}}
@@ -305,6 +306,30 @@ See \code{\link[=as_Seurat]{as_Seurat()}} for more details on the conversion
   }
   \subsection{Returns}{
     A \code{Seurat} object
+  }
+}
+
+\if{html}{\out{<hr>}}
+\if{html}{\out{<a id="method-AbstractAnnData-copy"></a>}}
+\if{latex}{\out{\hypertarget{method-AbstractAnnData-copy}{}}}
+\subsection{\code{AbstractAnnData$copy()}}{
+  Copy the AnnData object.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{AbstractAnnData$copy(filename = NULL)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{filename}}{Path to a new H5AD file. If \code{NULL}, copy into memory.
+See \code{\link[=as_HDF5AnnData]{as_HDF5AnnData()}} for file requirements.}
+    }
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Returns}{
+    An \code{\link{InMemoryAnnData}} object if \code{filename} is \code{NULL}, or an
+\code{\link{HDF5AnnData}} object backed by the new file.
   }
 }
 
