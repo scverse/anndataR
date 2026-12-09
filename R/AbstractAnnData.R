@@ -253,7 +253,18 @@ AbstractAnnData <- R6::R6Class(
     #'
     #' @return An [InMemoryAnnData] object
     as_InMemoryAnnData = function() {
-      as_InMemoryAnnData(self)
+      InMemoryAnnData$new(
+        X = self$X,
+        obs = self$obs,
+        var = self$var,
+        layers = self$layers,
+        obsm = self$obsm,
+        varm = self$varm,
+        obsp = self$obsp,
+        varp = self$varp,
+        uns = self$uns,
+        shape = self$shape()
+      )
     },
     #' @description
     #' Convert to a [`ReticulateAnnData`]

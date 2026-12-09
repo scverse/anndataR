@@ -294,6 +294,8 @@ InMemoryAnnData <- R6::R6Class(
 #' Convert an `AnnData` to an `InMemoryAnnData`
 #'
 #' Convert another `AnnData` object to an [`InMemoryAnnData`] object
+#' through its `as_InMemoryAnnData()` method. HDF5- and Zarr-backed matrices
+#' are materialized into memory.
 #'
 #' @param adata An `AnnData` object to be converted to [`InMemoryAnnData`]
 #'
@@ -323,16 +325,5 @@ as_InMemoryAnnData <- function(adata) {
     )
   }
 
-  InMemoryAnnData$new(
-    X = adata$X,
-    obs = adata$obs,
-    var = adata$var,
-    layers = adata$layers,
-    obsm = adata$obsm,
-    varm = adata$varm,
-    obsp = adata$obsp,
-    varp = adata$varp,
-    uns = adata$uns,
-    shape = adata$shape()
-  )
+  adata$as_InMemoryAnnData()
 }
