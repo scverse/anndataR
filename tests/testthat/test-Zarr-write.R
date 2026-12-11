@@ -864,6 +864,20 @@ for (zarr_format in c(2, 3)) {
   )
 }
 
+generate_scalar_adata <- function() {
+  AnnData(
+    X = matrix(numeric(0), nrow = 1, ncol = 2),
+    obs = data.frame(row.names = "c1"),
+    var = data.frame(row.names = c("g1", "g2")),
+    uns = list(
+      double = 1.0,
+      integer = 1L,
+      logical = TRUE,
+      character = "hello"
+    )
+  )
+}
+
 for (zarr_format in c(2, 3)) {
   test_that(
     paste0(
@@ -884,6 +898,29 @@ for (zarr_format in c(2, 3)) {
       py_uns <- reticulate::py_to_r(py_adata$uns)
       expect_setequal(names(py_uns), names(adata$uns))
       expect_equal(unname(lengths(py_uns)), rep(0L, length(adata$uns)))
+    }
+  )
+}
+
+for (zarr_format in c(2, 3)) {
+  test_that(
+    paste0(
+      "scalars are written without dimensions (v",
+      zarr_format,
+      ")"
+    ),
+    {
+      skip_if_no_anndata_py()
+      skip_if_no_zarr()
+      ad <- reticulate::import("anndata", convert = FALSE)
+      store <- withr::local_tempfile(fileext = ".zarr")
+      
+      adata <- generate_scalar_adata()
+      write_zarr(adata, store, mode = "w", zarr_format = zarr_format)
+      py_adata <- ad$read_zarr(store)
+      py_uns <- reticulate::py_to_r(py_adata$uns)
+      py_uns <- py_uns[names(adata$uns)]
+      expect_identical(py_uns, adata$uns)
     }
   )
 }
