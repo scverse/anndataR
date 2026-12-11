@@ -23,6 +23,7 @@ export(read_zarr)
 export(write_elem)
 export(write_h5ad)
 export(write_zarr)
+importFrom(BiocGenerics,type)
 importFrom(Matrix,
   as.matrix,
   sparseMatrix,
