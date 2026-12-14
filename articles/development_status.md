@@ -3,7 +3,7 @@
 ## Introduction
 
 This vignette provides an overview of the current development status of
-the *[anndataR](https://bioconductor.org/packages/3.24/anndataR)*
+the *[anndataR](https://bioconductor.org/packages/3.25/anndataR)*
 package. It provides details on the current implementation of different
 features as well as listing known issues.
 
@@ -121,7 +121,7 @@ These tables show the implementation status of conversion between
 ## Known issues
 
 This section lists current known issues in
-*[anndataR](https://bioconductor.org/packages/3.24/anndataR)*. Only
+*[anndataR](https://bioconductor.org/packages/3.25/anndataR)*. Only
 certain types of issues are listed here, for additional issues see the
 [GitHub issue
 tracker](https://github.com/scverse/anndataR/issues?q=sort%3Aupdated-desc+is%3Aissue+is%3Aopen).
@@ -173,7 +173,7 @@ part of reading files from older anndata versions (issue
 sessionInfo()
 ```
 
-    ## R version 4.6.2 (2026-10-29)
+    ## R Under development (unstable) (2026-12-12 r91071)
     ## Platform: x86_64-pc-linux-gnu
     ## Running under: Ubuntu 26.04.1 LTS
     ## 
@@ -195,19 +195,18 @@ sessionInfo()
     ## 
     ## other attached packages:
     ## [1] tidyr_1.3.2      dplyr_1.2.1      purrr_1.2.2      stringr_1.6.0   
-    ## [5] rprojroot_2.1.1  knitr_1.52       tibble_3.3.1     BiocStyle_2.41.0
+    ## [5] rprojroot_2.1.1  knitr_1.52       tibble_3.3.1     BiocStyle_2.43.0
     ## 
     ## loaded via a namespace (and not attached):
-    ##  [1] jsonlite_2.0.0      compiler_4.6.2      BiocManager_1.30.27
-    ##  [4] tidyselect_1.2.1    jquerylib_0.1.4     systemfonts_1.3.3  
-    ##  [7] textshaping_1.1.0   yaml_2.3.12         fastmap_1.2.0      
-    ## [10] R6_2.6.1            generics_0.1.4      htmlwidgets_1.6.4  
-    ## [13] bookdown_0.48       desc_1.4.3          bslib_0.12.0       
-    ## [16] pillar_1.11.1       rlang_1.3.0         cachem_1.1.0       
-    ## [19] stringi_1.8.9       xfun_0.62           fs_2.1.0           
-    ## [22] sass_0.5.0          otel_0.3.0          cli_3.6.6          
-    ## [25] pkgdown_2.2.1       withr_3.0.3         magrittr_2.0.5     
-    ## [28] digest_0.6.39       lifecycle_1.0.5     vctrs_0.7.3        
-    ## [31] evaluate_1.0.5      glue_1.8.1          ragg_1.5.2         
-    ## [34] rmarkdown_2.32      tools_4.6.2         pkgconfig_2.0.3    
-    ## [37] htmltools_0.5.9
+    ##  [1] vctrs_0.7.4         cli_3.6.6           rlang_1.3.0        
+    ##  [4] xfun_0.63           stringi_1.8.9       otel_0.3.0         
+    ##  [7] generics_0.1.4      textshaping_1.1.0   jsonlite_2.0.0     
+    ## [10] glue_1.8.1          htmltools_0.5.9     ragg_1.6.0         
+    ## [13] sass_0.5.0          rmarkdown_2.32      evaluate_1.0.5     
+    ## [16] jquerylib_0.1.4     fastmap_1.2.0       yaml_2.3.12        
+    ## [19] lifecycle_1.0.5     bookdown_0.48       BiocManager_1.30.27
+    ## [22] compiler_4.7.0      fs_2.1.0            pkgconfig_2.0.3    
+    ## [25] systemfonts_1.3.6   digest_0.6.39       R6_2.6.1           
+    ## [28] tidyselect_1.2.1    pillar_1.11.1       magrittr_2.0.5     
+    ## [31] bslib_0.12.0        withr_3.0.3         tools_4.7.0        
+    ## [34] pkgdown_2.2.1       cachem_1.1.0        desc_1.4.3

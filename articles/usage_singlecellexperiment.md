@@ -4,14 +4,14 @@
 
 This vignette demonstrates how to read and write `SingleCellExperiment`
 objects using the
-*[anndataR](https://bioconductor.org/packages/3.24/anndataR)* package,
+*[anndataR](https://bioconductor.org/packages/3.25/anndataR)* package,
 leveraging the interoperability between `SingleCellExperiment` and the
 `AnnData` format.
 
 `SingleCellExperiment` is a widely used class for storing single-cell
 data in R, especially within the
 [Bioconductor](https://bioconductor.org/) ecosystem.
-*[anndataR](https://bioconductor.org/packages/3.24/anndataR)* enables
+*[anndataR](https://bioconductor.org/packages/3.25/anndataR)* enables
 conversion between `SingleCellExperiment` objects and `AnnData` objects,
 allowing you to leverage the strengths of both the
 [scverse](https://scverse.org/) and
@@ -20,9 +20,9 @@ allowing you to leverage the strengths of both the
 ### Prerequisites
 
 This vignette requires
-*[SingleCellExperiment](https://bioconductor.org/packages/3.24/SingleCellExperiment)*
+*[SingleCellExperiment](https://bioconductor.org/packages/3.25/SingleCellExperiment)*
 in addition to
-*[anndataR](https://bioconductor.org/packages/3.24/anndataR)*. You can
+*[anndataR](https://bioconductor.org/packages/3.25/anndataR)*. You can
 install them using the following code:
 
 ``` r
@@ -113,9 +113,9 @@ library(SingleCellExperiment)
 #> The following object is masked from 'package:MatrixGenerics':
 #> 
 #>     rowMedians
-#> The following objects are masked from 'package:matrixStats':
+#> The following object is masked from 'package:matrixStats':
 #> 
-#>     anyMissing, rowMedians
+#>     rowMedians
 
 h5ad_file <- system.file("extdata", "example.h5ad", package = "anndataR")
 ```
@@ -214,7 +214,7 @@ sce_zarr
 
 Figure @ref(fig:mapping) shows the structures of the `AnnData` and
 `SingleCellExperiment` objects and how
-*[anndataR](https://bioconductor.org/packages/3.24/anndataR)* maps
+*[anndataR](https://bioconductor.org/packages/3.25/anndataR)* maps
 between them. It is important to note that matrices in the two objects
 are transposed relative to each other.
 
@@ -339,7 +339,7 @@ or
 ``` r
 
 sessionInfo()
-#> R version 4.6.2 (2026-10-29)
+#> R Under development (unstable) (2026-12-12 r91071)
 #> Platform: x86_64-pc-linux-gnu
 #> Running under: Ubuntu 26.04.1 LTS
 #> 
@@ -361,33 +361,32 @@ sessionInfo()
 #> [8] base     
 #> 
 #> other attached packages:
-#>  [1] SingleCellExperiment_1.35.2 SummarizedExperiment_1.43.0
-#>  [3] Biobase_2.73.2              GenomicRanges_1.65.4       
-#>  [5] Seqinfo_1.3.2               IRanges_2.47.5             
-#>  [7] S4Vectors_0.51.10           BiocGenerics_0.59.13       
-#>  [9] generics_0.1.4              MatrixGenerics_1.25.0      
-#> [11] matrixStats_1.5.0           anndataR_1.3.6             
-#> [13] BiocStyle_2.41.0           
+#>  [1] SingleCellExperiment_1.37.1 SummarizedExperiment_1.45.0
+#>  [3] Biobase_2.75.1              GenomicRanges_1.67.0       
+#>  [5] Seqinfo_1.5.0               IRanges_2.49.0             
+#>  [7] S4Vectors_0.53.1            BiocGenerics_0.61.1        
+#>  [9] generics_0.1.4              MatrixGenerics_1.27.0      
+#> [11] matrixStats_1.5.0           anndataR_1.5.0             
+#> [13] BiocStyle_2.43.0           
 #> 
 #> loaded via a namespace (and not attached):
-#>  [1] xfun_0.62           bslib_0.12.0        httr2_1.3.0        
-#>  [4] htmlwidgets_1.6.4   rhdf5_2.57.20       lattice_0.23-1     
-#>  [7] rhdf5filters_1.25.5 vctrs_0.7.3         tools_4.6.2        
-#> [10] curl_8.1.0          paws.common_0.9.0   R.oo_1.27.1        
-#> [13] Matrix_1.7-6        desc_1.4.3          lifecycle_1.0.5    
-#> [16] compiler_4.6.2      textshaping_1.1.0   htmltools_0.5.9    
-#> [19] sass_0.5.0          yaml_2.3.12         pkgdown_2.2.1      
-#> [22] crayon_1.5.3        jquerylib_0.1.4     R.utils_2.13.0     
-#> [25] grumpy_0.2.0        DelayedArray_0.39.8 cachem_1.1.0       
-#> [28] abind_1.4-8         digest_0.6.39       paws.storage_0.11.0
-#> [31] purrr_1.2.2         bookdown_0.48       fastmap_1.2.0      
-#> [34] grid_4.6.2          cli_3.6.6           SparseArray_1.13.5 
-#> [37] Rarr_2.1.69         magrittr_2.0.5      S4Arrays_1.13.3    
-#> [40] withr_3.0.3         rmarkdown_2.32      XVector_0.53.0     
-#> [43] otel_0.3.0          reticulate_1.47.0   progressr_1.1.0    
-#> [46] ragg_1.5.2          png_0.1-9           R.methodsS3_1.8.2  
-#> [49] evaluate_1.0.5      knitr_1.52          rlang_1.3.0        
-#> [52] Rcpp_1.1.2          glue_1.8.1          BiocManager_1.30.27
-#> [55] jsonlite_2.0.0      R6_2.6.1            Rhdf5lib_2.1.1     
-#> [58] systemfonts_1.3.3   fs_2.1.0
+#>  [1] sass_0.5.0          SparseArray_1.15.0  lattice_0.23-1     
+#>  [4] paws.common_0.9.0   digest_0.6.39       magrittr_2.0.5     
+#>  [7] evaluate_1.0.5      grid_4.7.0          bookdown_0.48      
+#> [10] fastmap_1.2.0       R.oo_1.27.1         jsonlite_2.0.0     
+#> [13] Matrix_1.7-7        R.utils_2.13.0      Rarr_2.3.13        
+#> [16] BiocManager_1.30.27 purrr_1.2.2         httr2_1.3.0        
+#> [19] textshaping_1.1.0   jquerylib_0.1.4     abind_1.4-8        
+#> [22] cli_3.6.6           crayon_1.5.3        rlang_1.3.0        
+#> [25] XVector_0.55.0      R.methodsS3_1.8.2   withr_3.0.3        
+#> [28] cachem_1.1.0        DelayedArray_0.41.0 yaml_2.3.12        
+#> [31] otel_0.3.0          S4Arrays_1.15.2     tools_4.7.0        
+#> [34] Rhdf5lib_2.3.0      grumpy_1.0.0        curl_8.3.0         
+#> [37] reticulate_1.47.0   vctrs_0.7.4         R6_2.6.1           
+#> [40] png_0.1-9           lifecycle_1.0.5     rhdf5_2.59.5       
+#> [43] fs_2.1.0            ragg_1.6.0          desc_1.4.3         
+#> [46] pkgdown_2.2.1       bslib_0.12.0        glue_1.8.1         
+#> [49] Rcpp_1.1.2          systemfonts_1.3.6   xfun_0.63          
+#> [52] paws.storage_0.11.0 rhdf5filters_1.27.0 knitr_1.52         
+#> [55] htmltools_0.5.9     rmarkdown_2.32      compiler_4.7.0
 ```

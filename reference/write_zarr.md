@@ -94,10 +94,28 @@ adata <- AnnData(
 )
 zarr_store <- tempfile(fileext = ".zarr")
 adata$write_zarr(zarr_store)
+#> Warning: The `order` argument is deprecated and will be removed in a future version of Rarr.
+#> Warning: The `order` argument is deprecated and will be removed in a future version of Rarr.
+#> Warning: The `order` argument is deprecated and will be removed in a future version of Rarr.
+#> Warning: The `order` argument is deprecated and will be removed in a future version of Rarr.
+#> Warning: The `order` argument is deprecated and will be removed in a future version of Rarr.
+#> Warning: The `order` argument is deprecated and will be removed in a future version of Rarr.
+#> Warning: The `order` argument is deprecated and will be removed in a future version of Rarr.
+#> Warning: The `order` argument is deprecated and will be removed in a future version of Rarr.
+#> Warning: The `order` argument is deprecated and will be removed in a future version of Rarr.
 
 # Write a Zarr v2 store instead of the default v3
 zarr_store <- tempfile(fileext = ".zarr")
 adata$write_zarr(zarr_store, zarr_format = 2)
+#> Warning: The `order` argument is deprecated and will be removed in a future version of Rarr.
+#> Warning: The `order` argument is deprecated and will be removed in a future version of Rarr.
+#> Warning: The `order` argument is deprecated and will be removed in a future version of Rarr.
+#> Warning: The `order` argument is deprecated and will be removed in a future version of Rarr.
+#> Warning: The `order` argument is deprecated and will be removed in a future version of Rarr.
+#> Warning: The `order` argument is deprecated and will be removed in a future version of Rarr.
+#> Warning: The `order` argument is deprecated and will be removed in a future version of Rarr.
+#> Warning: The `order` argument is deprecated and will be removed in a future version of Rarr.
+#> Warning: The `order` argument is deprecated and will be removed in a future version of Rarr.
 
 # Write a SingleCellExperiment as a Zarr store
 if (requireNamespace("SingleCellExperiment", quietly = TRUE)) {
@@ -117,6 +135,14 @@ if (requireNamespace("SingleCellExperiment", quietly = TRUE)) {
   zarr_store <- tempfile(fileext = ".zarr")
   adata$write_zarr(zarr_store)
 }
+#> Warning: The `order` argument is deprecated and will be removed in a future version of Rarr.
+#> Warning: The `order` argument is deprecated and will be removed in a future version of Rarr.
+#> Warning: The `order` argument is deprecated and will be removed in a future version of Rarr.
+#> Warning: The `order` argument is deprecated and will be removed in a future version of Rarr.
+#> Warning: The `order` argument is deprecated and will be removed in a future version of Rarr.
+#> Warning: The `order` argument is deprecated and will be removed in a future version of Rarr.
+#> Warning: The `order` argument is deprecated and will be removed in a future version of Rarr.
+#> Warning: The `order` argument is deprecated and will be removed in a future version of Rarr.
 
 # Write a Seurat as a Zarr
 if (requireNamespace("Seurat", quietly = TRUE)) {
@@ -143,4 +169,17 @@ if (requireNamespace("Seurat", quietly = TRUE)) {
   adata$write_zarr(zarr_store)
 }
 #> Warning: Data is of class matrix. Coercing to dgCMatrix.
+#> Warning: The `order` argument is deprecated and will be removed in a future version of Rarr.
+#> Warning: The `order` argument is deprecated and will be removed in a future version of Rarr.
+#> Warning: The `order` argument is deprecated and will be removed in a future version of Rarr.
+#> Warning: The `order` argument is deprecated and will be removed in a future version of Rarr.
+#> Warning: The `order` argument is deprecated and will be removed in a future version of Rarr.
+#> Warning: The `order` argument is deprecated and will be removed in a future version of Rarr.
+#> Warning: The `order` argument is deprecated and will be removed in a future version of Rarr.
+#> Warning: The `order` argument is deprecated and will be removed in a future version of Rarr.
+#> Warning: The `order` argument is deprecated and will be removed in a future version of Rarr.
+#> Warning: The `order` argument is deprecated and will be removed in a future version of Rarr.
+#> Warning: The `order` argument is deprecated and will be removed in a future version of Rarr.
+#> Warning: The `order` argument is deprecated and will be removed in a future version of Rarr.
+#> Warning: The `order` argument is deprecated and will be removed in a future version of Rarr.
 ```

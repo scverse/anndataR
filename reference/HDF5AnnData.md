@@ -154,7 +154,7 @@ Inherited methods
       shape = NULL,
       mode = c("a", "r", "r+", "w", "w-", "x"),
       backed = FALSE,
-      compression = c("none", "gzip", "lzf"),
+      compression = c("none", "gzip", "lzf", "zstd"),
       chunk_size = "auto",
       group = "/"
     )

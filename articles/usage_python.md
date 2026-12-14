@@ -2,7 +2,7 @@
 
 ## Introduction
 
-*[anndataR](https://bioconductor.org/packages/3.24/anndataR)* works with
+*[anndataR](https://bioconductor.org/packages/3.25/anndataR)* works with
 Python `AnnData` objects through
 *[reticulate](https://CRAN.R-project.org/package=reticulate)*. You can
 load Python objects, apply Python functions to them, and convert them to
@@ -169,7 +169,7 @@ print(rna_sce)
 ``` r
 
 sessionInfo()
-#> R version 4.6.2 (2026-10-29)
+#> R Under development (unstable) (2026-12-12 r91071)
 #> Platform: x86_64-pc-linux-gnu
 #> Running under: Ubuntu 26.04.1 LTS
 #> 
@@ -190,68 +190,68 @@ sessionInfo()
 #> [1] stats     graphics  grDevices utils     datasets  methods   base     
 #> 
 #> other attached packages:
-#> [1] reticulate_1.47.0 anndataR_1.3.6    BiocStyle_2.41.0 
+#> [1] reticulate_1.47.0 anndataR_1.5.0    BiocStyle_2.43.0 
 #> 
 #> loaded via a namespace (and not attached):
-#>   [1] DBI_1.3.0                   pbapply_1.7-5              
+#>   [1] DBI_1.4.0                   pbapply_1.7-5              
 #>   [3] httr2_1.3.0                 gridExtra_2.3.1            
 #>   [5] rlang_1.3.0                 magrittr_2.0.5             
 #>   [7] RcppAnnoy_0.0.23            otel_0.3.0                 
-#>   [9] RSQLite_3.53.3              matrixStats_1.5.0          
-#>  [11] ggridges_0.5.7              compiler_4.6.2             
-#>  [13] reshape2_1.4.5              png_0.1-9                  
-#>  [15] systemfonts_1.3.3           vctrs_0.7.3                
+#>   [9] RSQLite_3.54.1              matrixStats_1.5.0          
+#>  [11] ggridges_0.5.7              compiler_4.7.0             
+#>  [13] png_0.1-9                   systemfonts_1.3.6          
+#>  [15] vctrs_0.7.4                 reshape2_1.4.5             
 #>  [17] stringr_1.6.0               pkgconfig_2.0.3            
 #>  [19] fastmap_1.2.0               dbplyr_2.6.0               
-#>  [21] XVector_0.53.0              rmarkdown_2.32             
-#>  [23] ragg_1.5.2                  bit_4.6.0                  
-#>  [25] purrr_1.2.2                 xfun_0.62                  
+#>  [21] XVector_0.55.0              rmarkdown_2.32             
+#>  [23] ragg_1.6.0                  bit_4.6.0                  
+#>  [25] purrr_1.2.2                 xfun_0.63                  
 #>  [27] cachem_1.1.0                jsonlite_2.0.0             
-#>  [29] blob_1.3.0                  DelayedArray_0.39.8        
-#>  [31] irlba_2.4.1                 parallel_4.6.2             
+#>  [29] blob_1.3.0                  DelayedArray_0.41.0        
+#>  [31] irlba_2.4.1                 parallel_4.7.0             
 #>  [33] cluster_2.1.8.3             R6_2.6.1                   
 #>  [35] ica_1.0-3                   stringi_1.8.9              
 #>  [37] bslib_0.12.0                RColorBrewer_1.1-3         
-#>  [39] parallelly_1.50.0           GenomicRanges_1.65.4       
+#>  [39] parallelly_1.50.0           GenomicRanges_1.67.0       
 #>  [41] jquerylib_0.1.4             scattermore_1.2            
-#>  [43] Rcpp_1.1.2                  Seqinfo_1.3.2              
-#>  [45] bookdown_0.48               SummarizedExperiment_1.43.0
+#>  [43] Rcpp_1.1.2                  Seqinfo_1.5.0              
+#>  [45] bookdown_0.48               SummarizedExperiment_1.45.0
 #>  [47] knitr_1.52                  future.apply_1.21.0        
-#>  [49] sctransform_0.4.3           IRanges_2.47.5             
-#>  [51] Matrix_1.7-6                igraph_2.3.4               
+#>  [49] IRanges_2.49.0              sctransform_0.4.3          
+#>  [51] Matrix_1.7-7                igraph_2.3.4               
 #>  [53] tidyselect_1.2.1            abind_1.4-8                
 #>  [55] yaml_2.3.12                 codetools_0.2-20           
-#>  [57] curl_8.1.0                  listenv_1.1.0              
+#>  [57] curl_8.3.0                  listenv_1.1.0              
 #>  [59] plyr_1.8.9                  lattice_0.23-1             
 #>  [61] tibble_3.3.1                withr_3.0.3                
-#>  [63] Biobase_2.73.2              S7_1.0.0                   
+#>  [63] Biobase_2.75.1              S7_1.0.1                   
 #>  [65] evaluate_1.0.5              Rtsne_0.17                 
-#>  [67] future_1.82.0               fastDummies_1.7.6          
-#>  [69] desc_1.4.3                  BiocFileCache_3.3.3        
+#>  [67] future_1.83.0               fastDummies_1.7.6          
+#>  [69] desc_1.4.3                  BiocFileCache_3.5.0        
 #>  [71] filelock_1.0.3              pillar_1.11.1              
-#>  [73] BiocManager_1.30.27         MatrixGenerics_1.25.0      
-#>  [75] Seurat_6.0.0                KernSmooth_2.23-27         
-#>  [77] stats4_4.6.2                generics_0.1.4             
+#>  [73] BiocManager_1.30.27         MatrixGenerics_1.27.0      
+#>  [75] Seurat_6.0.1                KernSmooth_2.23-27         
+#>  [77] stats4_4.7.0                generics_0.1.4             
 #>  [79] RcppHNSW_0.7.0              sp_2.2-4                   
-#>  [81] S4Vectors_0.51.10           ggplot2_4.0.4              
+#>  [81] S4Vectors_0.53.1            ggplot2_4.0.5              
 #>  [83] scales_1.4.0                globals_0.20.0             
-#>  [85] glue_1.8.1                  tools_4.6.2                
+#>  [85] glue_1.8.1                  tools_4.7.0                
 #>  [87] RSpectra_0.16-2             RANN_2.6.3                 
 #>  [89] fs_2.1.0                    dotCall64_1.2              
-#>  [91] cowplot_1.2.0               grid_4.6.2                 
-#>  [93] SingleCellExperiment_1.35.2 patchwork_1.3.2            
+#>  [91] cowplot_1.2.0               grid_4.7.0                 
+#>  [93] SingleCellExperiment_1.37.1 patchwork_1.3.2            
 #>  [95] cli_3.6.6                   textshaping_1.1.0          
-#>  [97] spam_2.11-4                 S4Arrays_1.13.3            
+#>  [97] spam_2.11-4                 S4Arrays_1.15.2            
 #>  [99] dplyr_1.2.1                 uwot_0.2.5                 
 #> [101] gtable_0.3.6                pls_2.9-0                  
 #> [103] sass_0.5.0                  digest_0.6.39              
-#> [105] progressr_1.1.0             BiocGenerics_0.59.13       
-#> [107] SparseArray_1.13.5          ggrepel_0.9.8              
-#> [109] htmlwidgets_1.6.4           SeuratObject_5.4.0         
-#> [111] farver_2.1.2                memoise_2.0.1              
-#> [113] htmltools_0.5.9             pkgdown_2.2.1              
-#> [115] lifecycle_1.0.5             httr_1.4.9                 
-#> [117] bit64_4.8.6                 MASS_7.3-66
+#> [105] progressr_1.1.0             BiocGenerics_0.61.1        
+#> [107] SparseArray_1.15.0          ggrepel_0.9.8              
+#> [109] SeuratObject_5.4.0          farver_2.1.2               
+#> [111] memoise_2.0.1               htmltools_0.5.9            
+#> [113] pkgdown_2.2.1               lifecycle_1.0.5            
+#> [115] httr_1.4.9                  bit64_4.8.6                
+#> [117] MASS_7.3-66
 ```
 
 ### Python
@@ -271,7 +271,7 @@ reticulate::py_config()
 
 reticulate::py_list_packages()
 #>              package     version               requirement
-#> 1            anndata      0.13.4           anndata==0.13.4
+#> 1            anndata      0.13.5           anndata==0.13.5
 #> 2    annotated-types       0.8.0    annotated-types==0.8.0
 #> 3   array-api-compat      1.16.0  array-api-compat==1.16.0
 #> 4            certifi  2026.11.20       certifi==2026.11.20
@@ -279,10 +279,10 @@ reticulate::py_list_packages()
 #> 6          contourpy       1.4.0          contourpy==1.4.0
 #> 7             cycler      0.12.1            cycler==0.12.1
 #> 8             donfig 0.8.1.post1       donfig==0.8.1.post1
-#> 9   fast-array-utils       1.5.1   fast-array-utils==1.5.1
-#> 10         fonttools      4.68.0         fonttools==4.68.0
+#> 9   fast-array-utils       1.6.0   fast-array-utils==1.6.0
+#> 10         fonttools      4.69.1         fonttools==4.69.1
 #> 11         formulaic       1.2.2          formulaic==1.2.2
-#> 12     google-crc32c       1.9.0      google-crc32c==1.9.0
+#> 12     google-crc32c       1.9.1      google-crc32c==1.9.1
 #> 13              h5py      3.16.0              h5py==3.16.0
 #> 14    interface_meta       2.0.1     interface_meta==2.0.1
 #> 15            joblib       1.6.0             joblib==1.6.0
@@ -290,28 +290,28 @@ reticulate::py_list_packages()
 #> 17   legacy-api-wrap         1.5      legacy-api-wrap==1.5
 #> 18          llvmlite      0.50.0          llvmlite==0.50.0
 #> 19        matplotlib      3.11.2        matplotlib==3.11.2
-#> 20           msgspec      0.22.0           msgspec==0.22.0
+#> 20           msgspec      0.23.0           msgspec==0.23.0
 #> 21            mudata      0.3.10            mudata==0.3.10
-#> 22          narwhals      2.29.0          narwhals==2.29.0
+#> 22          narwhals      2.31.0          narwhals==2.31.0
 #> 23           natsort       8.4.0            natsort==8.4.0
 #> 24          networkx         3.7             networkx==3.7
 #> 25             numba      0.68.1             numba==0.68.1
 #> 26         numcodecs      0.17.1         numcodecs==0.17.1
 #> 27             numpy       2.5.5              numpy==2.5.5
-#> 28         packaging        26.3           packaging==26.3
-#> 29            pandas       3.1.1             pandas==3.1.1
+#> 28         packaging        26.4           packaging==26.4
+#> 29            pandas       3.1.2             pandas==3.1.2
 #> 30             patsy       1.0.3              patsy==1.0.3
 #> 31            pillow      13.0.0            pillow==13.0.0
 #> 32          pydantic      2.14.4          pydantic==2.14.4
-#> 33 pydantic-settings      2.16.3 pydantic-settings==2.16.3
+#> 33 pydantic-settings      2.16.4 pydantic-settings==2.16.4
 #> 34     pydantic_core      2.50.5     pydantic_core==2.50.5
-#> 35       pynndescent       0.7.0        pynndescent==0.7.0
+#> 35       pynndescent       0.8.0        pynndescent==0.8.0
 #> 36         pyparsing       3.3.3          pyparsing==3.3.3
 #> 37   python-dateutil       4.0.0    python-dateutil==4.0.0
 #> 38     python-dotenv       1.2.4      python-dotenv==1.2.4
 #> 39            PyYAML       6.0.4             PyYAML==6.0.4
 #> 40            scanpy      1.12.6            scanpy==1.12.6
-#> 41      scikit-learn       1.9.1       scikit-learn==1.9.1
+#> 41      scikit-learn      1.10.0      scikit-learn==1.10.0
 #> 42             scipy      1.18.1             scipy==1.18.1
 #> 43      scverse-misc       0.1.1       scverse-misc==0.1.1
 #> 44           seaborn      0.13.2           seaborn==0.13.2

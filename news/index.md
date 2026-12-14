@@ -1,6 +1,14 @@
 # Changelog
 
-## anndataR 1.3.6
+## anndataR 1.5.0
+
+- Add `"zstd"` as a `compression` option in
+  [`write_h5ad()`](https://anndataR.scverse.org/reference/write_h5ad.md),
+  and require `rhdf5 >= 2.59.1`. Python **anndata** can only read
+  zstd-compressed H5AD files after `import hdf5plugin` (PR
+  [\#604](https://github.com/scverse/anndataR/issues/604)).
+
+## anndataR 1.4.0
 
 - Add
   [`read_elem()`](https://anndataR.scverse.org/reference/read_elem.md)

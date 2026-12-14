@@ -461,7 +461,7 @@ for more details on the conversion
 
     AbstractAnnData$as_HDF5AnnData(
       file,
-      compression = c("none", "gzip", "lzf"),
+      compression = c("none", "gzip", "lzf", "zstd"),
       chunk_size = "auto",
       mode = c("w-", "r", "r+", "a", "w", "x"),
       group = "/"
@@ -561,7 +561,7 @@ for details
 
     AbstractAnnData$write_h5ad(
       path,
-      compression = c("none", "gzip", "lzf"),
+      compression = c("none", "gzip", "lzf", "zstd"),
       chunk_size = "auto",
       mode = c("w-", "r", "r+", "a", "w", "x"),
       group = "/"

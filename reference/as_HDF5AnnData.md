@@ -10,7 +10,7 @@ object
 as_HDF5AnnData(
   adata,
   file,
-  compression = c("none", "gzip", "lzf"),
+  compression = c("none", "gzip", "lzf", "zstd"),
   chunk_size = "auto",
   mode = c("w-", "r", "r+", "a", "w", "x"),
   backed = FALSE,
@@ -32,7 +32,7 @@ as_HDF5AnnData(
 - compression:
 
   The compression algorithm to use when writing the HDF5 file. Can be
-  one of `"none"`, `"gzip"` or `"lzf"`. Defaults to `"none"`.
+  one of `"none"`, `"gzip"`, `"lzf"` or `"zstd"`. Defaults to `"none"`.
 
 - chunk_size:
 

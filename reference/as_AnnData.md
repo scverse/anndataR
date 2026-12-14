@@ -271,12 +271,6 @@ Other object converters:
 library(Seurat)
 #> Loading required package: SeuratObject
 #> Loading required package: sp
-#> ‘SeuratObject’ was built under R 4.6.0 but the current version is
-#> 4.6.2; it is recomended that you reinstall ‘SeuratObject’ as the ABI
-#> for R may have changed
-#> ‘SeuratObject’ was built with package ‘Matrix’ 1.7.5 but the current
-#> version is 1.7.6; it is recomended that you reinstall ‘SeuratObject’ as
-#> the ABI for ‘Matrix’ may have changed
 #> 
 #> Attaching package: ‘SeuratObject’
 #> The following objects are masked from ‘package:base’:
@@ -334,10 +328,10 @@ obj <- FindNeighbors(obj)
 #> Computing nearest neighbor graph
 #> Computing SNN
 obj <- RunUMAP(obj, dims = 1:10)
-#> 13:26:10 UMAP embedding parameters a = 0.9922 b = 1.112
-#> 13:26:10 Read 200 rows and found 10 numeric columns
-#> 13:26:10 Using Annoy for neighbor search, n_neighbors = 30
-#> 13:26:10 Building Annoy index with metric = cosine, n_trees = 50
+#> 05:47:47 UMAP embedding parameters a = 0.9922 b = 1.112
+#> 05:47:47 Read 200 rows and found 10 numeric columns
+#> 05:47:47 Using Annoy for neighbor search, n_neighbors = 30
+#> 05:47:47 Building Annoy index with metric = cosine, n_trees = 50
 #> 0%   10   20   30   40   50   60   70   80   90   100%
 #> [----|----|----|----|----|----|----|----|----|----|
 #> *
@@ -391,15 +385,15 @@ obj <- RunUMAP(obj, dims = 1:10)
 #> *
 #> *
 #> |
-#> 13:26:10 Writing NN index file to temp file /tmp/Rtmp5QCn7F/file36f047eaf092
-#> 13:26:10 Searching Annoy index using 1 thread, search_k = 3000
-#> 13:26:10 Annoy recall = 100%
-#> 13:26:11 Commencing smooth kNN distance calibration using 1 thread
+#> 05:47:47 Writing NN index file to temp file /tmp/RtmptkaNFp/file294531fb80b3
+#> 05:47:47 Searching Annoy index using 1 thread, search_k = 3000
+#> 05:47:47 Annoy recall = 100%
+#> 05:47:48 Commencing smooth kNN distance calibration using 1 thread
 #>  with target n_neighbors = 30
-#> 13:26:12 Initializing from normalized Laplacian + noise (using RSpectra)
-#> 13:26:12 Commencing optimization for 500 epochs, with 6146 positive edges
-#> 13:26:12 Using rng type: pcg
-#> 13:26:13 Optimization finished
+#> 05:47:49 Initializing from normalized Laplacian + noise (using RSpectra)
+#> 05:47:49 Commencing optimization for 500 epochs, with 6146 positive edges
+#> 05:47:49 Using rng type: pcg
+#> 05:47:50 Optimization finished
 
 as_AnnData(obj)
 #> Warning: Row names of `Loadings(seurat_obj, "pca")` do not match the expected var names
@@ -488,9 +482,9 @@ library(SingleCellExperiment)
 #> The following object is masked from ‘package:MatrixGenerics’:
 #> 
 #>     rowMedians
-#> The following objects are masked from ‘package:matrixStats’:
+#> The following object is masked from ‘package:matrixStats’:
 #> 
-#>     anyMissing, rowMedians
+#>     rowMedians
 #> 
 #> Attaching package: ‘SummarizedExperiment’
 #> The following object is masked from ‘package:Seurat’:
