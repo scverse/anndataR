@@ -789,13 +789,20 @@ zarr_write_compressed <- function(
   dims <- dim(value) %||% length(value)
   data <- array(data = value, dim = dims)
 
+  # TODO: for an empty integer array, Rarr's .guess_int_size() warns because it
+  # takes the min() and max() of no values. Remove once Rarr handles empty
+  # integer arrays without warning.
+  handle_warnings <- if (any(dims == 0)) suppressWarnings else identity
+
+  # Rarr requires strictly positive chunk dimensions
   Rarr::write_zarr_array(
     data,
     zarr_array_path = file.path(store, name),
-    chunk_dim = dims,
+    chunk_dim = ifelse(dims == 0, 1, dims),
     compressor = .get_compressor(compression),
     zarr_version = zarr_format
-  )
+  ) |>
+    handle_warnings()
 }
 
 write_zarr_scalar <- function(
