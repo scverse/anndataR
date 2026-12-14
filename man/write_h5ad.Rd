@@ -7,7 +7,7 @@
 write_h5ad(
   object,
   path,
-  compression = c("none", "gzip", "lzf"),
+  compression = c("none", "gzip", "lzf", "zstd"),
   chunk_size = "auto",
   mode = c("w-", "r", "r+", "a", "w", "x"),
   group = "/",
@@ -22,7 +22,10 @@ write_h5ad(
 \item{path}{Path of the file to write to}
 
 \item{compression}{The compression algorithm to use when writing the HDF5
-file. Can be one of \code{"none"}, \code{"gzip"} or \code{"lzf"}. Defaults to \code{"none"}.}
+file. Can be one of \code{"none"}, \code{"gzip"}, \code{"lzf"} or \code{"zstd"}. Defaults to
+\code{"none"}. h5py doesn't include the zstd filter: to read a zstd-compressed
+file in Python, install the \strong{hdf5plugin} package and run
+\verb{import hdf5plugin} before reading it.}
 
 \item{chunk_size}{The target chunk size in bytes to use when writing HDF5
 datasets. When \code{"auto"} (default), the chunk size is determined

@@ -1,4 +1,4 @@
-skip_if_not_installed("Rarr", minimum_version = "2.1.59")
+skip_if_not_installed("Rarr", minimum_version = "2.3.13")
 
 for (zarr_format in c(2, 3)) {
   # set version
