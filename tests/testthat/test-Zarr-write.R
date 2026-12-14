@@ -866,7 +866,7 @@ for (zarr_format in c(2, 3)) {
 
 generate_scalar_adata <- function() {
   AnnData(
-    X = matrix(numeric(0), nrow = 1, ncol = 2),
+    X = matrix(0, nrow = 1, ncol = 2),
     obs = data.frame(row.names = "c1"),
     var = data.frame(row.names = c("g1", "g2")),
     uns = list(
