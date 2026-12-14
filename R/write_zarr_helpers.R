@@ -813,22 +813,7 @@ zarr_write_compressed <- function(
 #' @inheritParams write_zarr_element
 #'
 #' @noRd
-write_zarr_scalar <- function(
-  store,
-  name,
-  value,
-  compression = c(
-    "zstd",
-    "gzip",
-    "blosc",
-    "lzma",
-    "bz2",
-    "zlib",
-    "lz4",
-    "none"
-  ),
-  zarr_format
-) {
+write_zarr_scalar <- function(store, name, value, compression, zarr_format) {
   # TODO: Rarr::write_zarr_array() can't write a 0-dimensional array, so create
   # it empty and fill it. Switch to Rarr's own scalar writer once there is one
   # (https://github.com/Huber-group-EMBL/Rarr/issues/293).
