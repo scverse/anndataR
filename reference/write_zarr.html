@@ -137,28 +137,10 @@ to be read by older versions of Python <strong>anndata</strong>.</p>
 <span class="r-in"><span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">zarr_store</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempfile</a></span><span class="op">(</span>fileext <span class="op">=</span> <span class="st">".zarr"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">adata</span><span class="op">$</span><span class="fu">write_zarr</span><span class="op">(</span><span class="va">zarr_store</span><span class="op">)</span></span></span>
-<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>The `order` argument is deprecated and will be removed in a future version of Rarr.</span>
-<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>The `order` argument is deprecated and will be removed in a future version of Rarr.</span>
-<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>The `order` argument is deprecated and will be removed in a future version of Rarr.</span>
-<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>The `order` argument is deprecated and will be removed in a future version of Rarr.</span>
-<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>The `order` argument is deprecated and will be removed in a future version of Rarr.</span>
-<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>The `order` argument is deprecated and will be removed in a future version of Rarr.</span>
-<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>The `order` argument is deprecated and will be removed in a future version of Rarr.</span>
-<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>The `order` argument is deprecated and will be removed in a future version of Rarr.</span>
-<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>The `order` argument is deprecated and will be removed in a future version of Rarr.</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Write a Zarr v2 store instead of the default v3</span></span></span>
 <span class="r-in"><span><span class="va">zarr_store</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempfile</a></span><span class="op">(</span>fileext <span class="op">=</span> <span class="st">".zarr"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">adata</span><span class="op">$</span><span class="fu">write_zarr</span><span class="op">(</span><span class="va">zarr_store</span>, zarr_format <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span></span>
-<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>The `order` argument is deprecated and will be removed in a future version of Rarr.</span>
-<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>The `order` argument is deprecated and will be removed in a future version of Rarr.</span>
-<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>The `order` argument is deprecated and will be removed in a future version of Rarr.</span>
-<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>The `order` argument is deprecated and will be removed in a future version of Rarr.</span>
-<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>The `order` argument is deprecated and will be removed in a future version of Rarr.</span>
-<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>The `order` argument is deprecated and will be removed in a future version of Rarr.</span>
-<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>The `order` argument is deprecated and will be removed in a future version of Rarr.</span>
-<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>The `order` argument is deprecated and will be removed in a future version of Rarr.</span>
-<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>The `order` argument is deprecated and will be removed in a future version of Rarr.</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Write a SingleCellExperiment as a Zarr store</span></span></span>
 <span class="r-in"><span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/ns-load.html" class="external-link">requireNamespace</a></span><span class="op">(</span><span class="st">"SingleCellExperiment"</span>, quietly <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span></span>
@@ -178,14 +160,6 @@ to be read by older versions of Python <strong>anndata</strong>.</p>
 <span class="r-in"><span>  <span class="va">zarr_store</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempfile</a></span><span class="op">(</span>fileext <span class="op">=</span> <span class="st">".zarr"</span><span class="op">)</span></span></span>
 <span class="r-in"><span>  <span class="va">adata</span><span class="op">$</span><span class="fu">write_zarr</span><span class="op">(</span><span class="va">zarr_store</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="op">}</span></span></span>
-<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>The `order` argument is deprecated and will be removed in a future version of Rarr.</span>
-<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>The `order` argument is deprecated and will be removed in a future version of Rarr.</span>
-<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>The `order` argument is deprecated and will be removed in a future version of Rarr.</span>
-<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>The `order` argument is deprecated and will be removed in a future version of Rarr.</span>
-<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>The `order` argument is deprecated and will be removed in a future version of Rarr.</span>
-<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>The `order` argument is deprecated and will be removed in a future version of Rarr.</span>
-<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>The `order` argument is deprecated and will be removed in a future version of Rarr.</span>
-<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>The `order` argument is deprecated and will be removed in a future version of Rarr.</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Write a Seurat as a Zarr</span></span></span>
 <span class="r-in"><span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/ns-load.html" class="external-link">requireNamespace</a></span><span class="op">(</span><span class="st">"Seurat"</span>, quietly <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span></span>
@@ -212,19 +186,6 @@ to be read by older versions of Python <strong>anndata</strong>.</p>
 <span class="r-in"><span>  <span class="va">adata</span><span class="op">$</span><span class="fu">write_zarr</span><span class="op">(</span><span class="va">zarr_store</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="op">}</span></span></span>
 <span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>Data is of class matrix. Coercing to dgCMatrix.</span>
-<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>The `order` argument is deprecated and will be removed in a future version of Rarr.</span>
-<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>The `order` argument is deprecated and will be removed in a future version of Rarr.</span>
-<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>The `order` argument is deprecated and will be removed in a future version of Rarr.</span>
-<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>The `order` argument is deprecated and will be removed in a future version of Rarr.</span>
-<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>The `order` argument is deprecated and will be removed in a future version of Rarr.</span>
-<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>The `order` argument is deprecated and will be removed in a future version of Rarr.</span>
-<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>The `order` argument is deprecated and will be removed in a future version of Rarr.</span>
-<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>The `order` argument is deprecated and will be removed in a future version of Rarr.</span>
-<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>The `order` argument is deprecated and will be removed in a future version of Rarr.</span>
-<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>The `order` argument is deprecated and will be removed in a future version of Rarr.</span>
-<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>The `order` argument is deprecated and will be removed in a future version of Rarr.</span>
-<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>The `order` argument is deprecated and will be removed in a future version of Rarr.</span>
-<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>The `order` argument is deprecated and will be removed in a future version of Rarr.</span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
