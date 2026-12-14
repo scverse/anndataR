@@ -1,4 +1,8 @@
-# anndataR 1.3.6
+# anndataR 1.5.0
+
+- Add `"zstd"` as a `compression` option in `write_h5ad()`, and require `rhdf5 >= 2.59.1`. Python **anndata** can only read zstd-compressed H5AD files after `import hdf5plugin` (PR #604).
+
+# anndataR 1.4.0
 
 - Add `read_elem()` and `write_elem()` for reading and writing single elements of H5AD files and Zarr stores (PR #582, issue #566).
 - Fix `read_h5ad()` and `read_zarr()` losing a whole element, e.g. all of `uns`, when one of its items can't be read. That item is now skipped with a warning naming it (PR #582, issue #583).
