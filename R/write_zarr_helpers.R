@@ -805,6 +805,14 @@ zarr_write_compressed <- function(
     handle_warnings()
 }
 
+#' Write Zarr scalar
+#'
+#' Write a scalar to a Zarr store as a 0-dimensional array, with shape `[]`,
+#' as Python **anndata** does.
+#'
+#' @inheritParams write_zarr_element
+#'
+#' @noRd
 write_zarr_scalar <- function(
   store,
   name,
@@ -821,6 +829,9 @@ write_zarr_scalar <- function(
   ),
   zarr_format
 ) {
+  # TODO: Rarr::write_zarr_array() can't write a 0-dimensional array, so create
+  # it empty and fill it. Switch to Rarr's own scalar writer once there is one
+  # (https://github.com/Huber-group-EMBL/Rarr/issues/293).
   Rarr::create_empty_zarr_array(
     zarr_array_path = file.path(store, name),
     dim = integer(0L),
