@@ -58,7 +58,7 @@ Suggests:
     knitr,
     processx,
     rhdf5 (>= 2.59.1),
-    Rarr (>= 2.3.13),
+    Rarr (>= 2.3.17),
     rmarkdown,
     S4Vectors,
     Seurat,
