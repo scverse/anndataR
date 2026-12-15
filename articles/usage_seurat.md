@@ -235,7 +235,7 @@ or
 ``` r
 
 sessionInfo()
-#> R Under development (unstable) (2026-12-12 r91071)
+#> R Under development (unstable) (2026-12-14 r91092)
 #> Platform: x86_64-pc-linux-gnu
 #> Running under: Ubuntu 26.04.1 LTS
 #> 
@@ -262,7 +262,7 @@ sessionInfo()
 #> loaded via a namespace (and not attached):
 #>   [1] pbapply_1.7-5       httr2_1.3.0         gridExtra_2.3.1    
 #>   [4] rlang_1.3.0         magrittr_2.0.5      Rarr_2.3.13        
-#>   [7] RcppAnnoy_0.0.23    otel_0.3.0          matrixStats_1.5.0  
+#>   [7] RcppAnnoy_0.0.23    otel_0.3.0          matrixStats_1.6.0  
 #>  [10] ggridges_0.5.7      compiler_4.7.0      paws.storage_0.11.0
 #>  [13] png_0.1-9           systemfonts_1.3.6   vctrs_0.7.4        
 #>  [16] reshape2_1.4.5      stringr_1.6.0       crayon_1.5.3       
@@ -272,7 +272,7 @@ sessionInfo()
 #>  [28] jsonlite_2.0.0      rhdf5filters_1.27.0 Rhdf5lib_2.3.0     
 #>  [31] irlba_2.4.1         parallel_4.7.0      cluster_2.1.8.3    
 #>  [34] R6_2.6.1            ica_1.0-3           bslib_0.12.0       
-#>  [37] stringi_1.8.9       RColorBrewer_1.1-3  reticulate_1.47.0  
+#>  [37] stringi_1.8.9       RColorBrewer_1.1-3  reticulate_1.48.0  
 #>  [40] parallelly_1.50.0   jquerylib_0.1.4     scattermore_1.2    
 #>  [43] Rcpp_1.1.2          bookdown_0.48       knitr_1.52         
 #>  [46] future.apply_1.21.0 R.utils_2.13.0      IRanges_2.49.0     
@@ -290,7 +290,7 @@ sessionInfo()
 #>  [82] fs_2.1.0            dotCall64_1.2       cowplot_1.2.0      
 #>  [85] rhdf5_2.59.5        grid_4.7.0          patchwork_1.3.2    
 #>  [88] cli_3.6.6           textshaping_1.1.0   spam_2.11-4        
-#>  [91] S4Arrays_1.15.2     dplyr_1.2.1         uwot_0.2.5         
+#>  [91] S4Arrays_1.15.3     dplyr_1.2.1         uwot_0.2.5         
 #>  [94] gtable_0.3.6        pls_2.9-0           R.methodsS3_1.8.2  
 #>  [97] sass_0.5.0          digest_0.6.39       progressr_1.1.0    
 #> [100] BiocGenerics_0.61.1 ggrepel_0.9.8       farver_2.1.2       

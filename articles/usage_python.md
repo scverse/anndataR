@@ -169,7 +169,7 @@ print(rna_sce)
 ``` r
 
 sessionInfo()
-#> R Under development (unstable) (2026-12-12 r91071)
+#> R Under development (unstable) (2026-12-14 r91092)
 #> Platform: x86_64-pc-linux-gnu
 #> Running under: Ubuntu 26.04.1 LTS
 #> 
@@ -190,19 +190,19 @@ sessionInfo()
 #> [1] stats     graphics  grDevices utils     datasets  methods   base     
 #> 
 #> other attached packages:
-#> [1] reticulate_1.47.0 anndataR_1.5.0    BiocStyle_2.43.0 
+#> [1] reticulate_1.48.0 anndataR_1.5.0    BiocStyle_2.43.0 
 #> 
 #> loaded via a namespace (and not attached):
 #>   [1] DBI_1.4.0                   pbapply_1.7-5              
 #>   [3] httr2_1.3.0                 gridExtra_2.3.1            
 #>   [5] rlang_1.3.0                 magrittr_2.0.5             
 #>   [7] RcppAnnoy_0.0.23            otel_0.3.0                 
-#>   [9] RSQLite_3.54.1              matrixStats_1.5.0          
+#>   [9] RSQLite_3.54.1              matrixStats_1.6.0          
 #>  [11] ggridges_0.5.7              compiler_4.7.0             
 #>  [13] png_0.1-9                   systemfonts_1.3.6          
 #>  [15] vctrs_0.7.4                 reshape2_1.4.5             
 #>  [17] stringr_1.6.0               pkgconfig_2.0.3            
-#>  [19] fastmap_1.2.0               dbplyr_2.6.0               
+#>  [19] fastmap_1.2.0               dbplyr_2.6.1               
 #>  [21] XVector_0.55.0              rmarkdown_2.32             
 #>  [23] ragg_1.6.0                  bit_4.6.0                  
 #>  [25] purrr_1.2.2                 xfun_0.63                  
@@ -241,7 +241,7 @@ sessionInfo()
 #>  [91] cowplot_1.2.0               grid_4.7.0                 
 #>  [93] SingleCellExperiment_1.37.1 patchwork_1.3.2            
 #>  [95] cli_3.6.6                   textshaping_1.1.0          
-#>  [97] spam_2.11-4                 S4Arrays_1.15.2            
+#>  [97] spam_2.11-4                 S4Arrays_1.15.3            
 #>  [99] dplyr_1.2.1                 uwot_0.2.5                 
 #> [101] gtable_0.3.6                pls_2.9-0                  
 #> [103] sass_0.5.0                  digest_0.6.39              
@@ -309,7 +309,7 @@ reticulate::py_list_packages()
 #> 36         pyparsing       3.3.3          pyparsing==3.3.3
 #> 37   python-dateutil       4.0.0    python-dateutil==4.0.0
 #> 38     python-dotenv       1.2.4      python-dotenv==1.2.4
-#> 39            PyYAML       6.0.4             PyYAML==6.0.4
+#> 39            PyYAML       6.0.5             PyYAML==6.0.5
 #> 40            scanpy      1.12.6            scanpy==1.12.6
 #> 41      scikit-learn      1.10.0      scikit-learn==1.10.0
 #> 42             scipy      1.18.1             scipy==1.18.1
