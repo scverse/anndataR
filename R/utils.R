@@ -429,6 +429,8 @@ elem_parent_paths <- function(name) {
 #' @param node_info A function taking a path and returning `NULL` or a list as
 #'   returned by `hdf5_node_info()` or `zarr_node_info()`
 #' @param path The file or store path, used in error messages
+#' @param format The storage format, `"h5ad"` or `"zarr"`, which decides the
+#'   path segments that are not allowed (see `check_element_path()`)
 #' @param arg The argument `name` came from, used in error messages
 #' @param call The calling environment, used in error messages
 #'
@@ -440,9 +442,12 @@ check_elem_target <- function(
   is_adata,
   node_info,
   path,
+  format,
   arg = "name",
   call = rlang::caller_env()
 ) {
+  check_element_path(name, format, call = call)
+
   header <- paste(
     "Can't write",
     if (is_adata) "an AnnData" else "an element",
