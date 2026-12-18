@@ -27,6 +27,11 @@
   `"abc"`; scalars are now 0-dimensional arrays with shape `[]` (PR
   [\#615](https://github.com/scverse/anndataR/issues/615), issue
   [\#608](https://github.com/scverse/anndataR/issues/608)).
+- Fix
+  [`as_AnnData()`](https://anndataR.scverse.org/reference/as_AnnData.md)
+  failing on a `SingleCellExperiment` with `DelayedArray` assays, such
+  as one created from a backed `AnnData`, with `DelayedArray >= 0.41.1`,
+  which no longer exports [`t()`](https://rdrr.io/r/base/t.html).
 
 ## anndataR 1.4.0
 

@@ -169,7 +169,7 @@ print(rna_sce)
 ``` r
 
 sessionInfo()
-#> R Under development (unstable) (2026-12-17 r91109)
+#> R Under development (unstable) (2026-12-15 r91103)
 #> Platform: x86_64-pc-linux-gnu
 #> Running under: Ubuntu 26.04.1 LTS
 #> 
@@ -190,7 +190,7 @@ sessionInfo()
 #> [1] stats     graphics  grDevices utils     datasets  methods   base     
 #> 
 #> other attached packages:
-#> [1] reticulate_1.48.0 anndataR_1.5.0    BiocStyle_2.43.0 
+#> [1] reticulate_1.48.0 anndataR_1.5.0    BiocStyle_2.43.1 
 #> 
 #> loaded via a namespace (and not attached):
 #>   [1] DBI_1.4.0                   pbapply_1.7-5              
@@ -218,7 +218,7 @@ sessionInfo()
 #>  [45] bookdown_0.48               SummarizedExperiment_1.45.0
 #>  [47] knitr_1.52                  future.apply_1.21.0        
 #>  [49] IRanges_2.49.0              sctransform_0.4.3          
-#>  [51] Matrix_1.7-8                igraph_2.3.4               
+#>  [51] Matrix_1.7-7                igraph_2.3.4               
 #>  [53] tidyselect_1.2.1            abind_1.4-8                
 #>  [55] yaml_2.3.12                 codetools_0.2-20           
 #>  [57] curl_8.3.0                  listenv_1.2.0              
@@ -279,7 +279,7 @@ reticulate::py_list_packages()
 #> 6          contourpy       1.4.0          contourpy==1.4.0
 #> 7             cycler      0.12.1            cycler==0.12.1
 #> 8             donfig 0.8.1.post1       donfig==0.8.1.post1
-#> 9   fast-array-utils       1.6.0   fast-array-utils==1.6.0
+#> 9   fast-array-utils       1.7.0   fast-array-utils==1.7.0
 #> 10         fonttools      4.69.1         fonttools==4.69.1
 #> 11         formulaic       1.2.2          formulaic==1.2.2
 #> 12     google-crc32c       1.9.1      google-crc32c==1.9.1
@@ -322,7 +322,7 @@ reticulate::py_list_packages()
 #> 49 typing-inspection       0.4.5  typing-inspection==0.4.5
 #> 50 typing_extensions      4.16.0 typing_extensions==4.16.0
 #> 51            tzdata      2026.6            tzdata==2026.6
-#> 52        umap-learn       0.6.0         umap-learn==0.6.0
+#> 52        umap-learn       0.6.1         umap-learn==0.6.1
 #> 53             wrapt  2.6.0.dev1         wrapt==2.6.0.dev1
 #> 54              zarr       3.4.2               zarr==3.4.2
 ```

@@ -87,7 +87,7 @@ This diagram shows the main `R6` classes provided by the package:
 
 ``` r
 sessionInfo()
-R Under development (unstable) (2026-12-17 r91109)
+R Under development (unstable) (2026-12-15 r91103)
 Platform: x86_64-pc-linux-gnu
 Running under: Ubuntu 26.04.1 LTS
 
@@ -108,7 +108,7 @@ attached base packages:
 [1] stats     graphics  grDevices utils     datasets  methods   base     
 
 other attached packages:
-[1] BiocStyle_2.43.0
+[1] BiocStyle_2.43.1
 
 loaded via a namespace (and not attached):
  [1] digest_0.6.39       desc_1.4.3          R6_2.6.1           

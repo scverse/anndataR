@@ -39,9 +39,6 @@ library(anndataR)
 library(Seurat)
 #> Loading required package: SeuratObject
 #> Loading required package: sp
-#> 'SeuratObject' was built with package 'Matrix' 1.7.7 but the current
-#> version is 1.7.8; it is recomended that you reinstall 'SeuratObject' as
-#> the ABI for 'Matrix' may have changed
 #> 
 #> Attaching package: 'SeuratObject'
 #> The following objects are masked from 'package:base':
@@ -238,7 +235,7 @@ or
 ``` r
 
 sessionInfo()
-#> R Under development (unstable) (2026-12-17 r91109)
+#> R Under development (unstable) (2026-12-15 r91103)
 #> Platform: x86_64-pc-linux-gnu
 #> Running under: Ubuntu 26.04.1 LTS
 #> 
@@ -260,7 +257,7 @@ sessionInfo()
 #> 
 #> other attached packages:
 #> [1] Seurat_6.0.1       SeuratObject_5.4.0 sp_2.2-4           anndataR_1.5.0    
-#> [5] BiocStyle_2.43.0  
+#> [5] BiocStyle_2.43.1  
 #> 
 #> loaded via a namespace (and not attached):
 #>   [1] pbapply_1.7-5       httr2_1.3.0         gridExtra_2.3.1    
@@ -279,7 +276,7 @@ sessionInfo()
 #>  [40] parallelly_1.50.0   jquerylib_0.1.4     scattermore_1.2    
 #>  [43] Rcpp_1.1.2          bookdown_0.48       knitr_1.52         
 #>  [46] future.apply_1.21.0 R.utils_2.13.0      IRanges_2.49.0     
-#>  [49] sctransform_0.4.3   Matrix_1.7-8        igraph_2.3.4       
+#>  [49] sctransform_0.4.3   Matrix_1.7-7        igraph_2.3.4       
 #>  [52] tidyselect_1.2.1    abind_1.4-8         yaml_2.3.12        
 #>  [55] codetools_0.2-20    curl_8.3.0          listenv_1.2.0      
 #>  [58] lattice_0.23-1      tibble_3.3.1        plyr_1.8.9         

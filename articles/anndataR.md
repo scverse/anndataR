@@ -599,7 +599,7 @@ citation("anndataR")
 ``` r
 
 sessionInfo()
-#> R Under development (unstable) (2026-12-17 r91109)
+#> R Under development (unstable) (2026-12-15 r91103)
 #> Platform: x86_64-pc-linux-gnu
 #> Running under: Ubuntu 26.04.1 LTS
 #> 
@@ -628,7 +628,7 @@ sessionInfo()
 #>  [9] BiocGenerics_0.61.1         generics_0.1.4             
 #> [11] MatrixGenerics_1.27.0       matrixStats_1.6.0          
 #> [13] SeuratObject_5.4.0          sp_2.2-4                   
-#> [15] BiocStyle_2.43.0           
+#> [15] BiocStyle_2.43.1           
 #> 
 #> loaded via a namespace (and not attached):
 #>   [1] pbapply_1.7-5       httr2_1.3.0         gridExtra_2.3.1    
@@ -647,7 +647,7 @@ sessionInfo()
 #>  [40] reticulate_1.48.0   parallelly_1.50.0   scattermore_1.2    
 #>  [43] jquerylib_0.1.4     Rcpp_1.1.2          bookdown_0.48      
 #>  [46] knitr_1.52          future.apply_1.21.0 R.utils_2.13.0     
-#>  [49] sctransform_0.4.3   Matrix_1.7-8        igraph_2.3.4       
+#>  [49] sctransform_0.4.3   Matrix_1.7-7        igraph_2.3.4       
 #>  [52] tidyselect_1.2.1    abind_1.4-8         yaml_2.3.12        
 #>  [55] codetools_0.2-20    curl_8.3.0          listenv_1.2.0      
 #>  [58] plyr_1.8.9          lattice_0.23-1      tibble_3.3.1       
