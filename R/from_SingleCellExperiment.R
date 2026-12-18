@@ -236,7 +236,8 @@ from_SingleCellExperiment <- function(
     as.list(object)
   } else if (inherits(object, "DelayedArray")) {
     if (transpose) {
-      DelayedArray::t(object)
+      # DelayedArray (>= 0.41.1) no longer re-exports t()
+      t(object)
     } else {
       object
     }
