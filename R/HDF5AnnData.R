@@ -538,6 +538,7 @@ HDF5AnnData <- R6::R6Class(
           is_adata = TRUE,
           node_info = function(path) hdf5_node_info(private$.hdf5_file, path),
           path = file,
+          format = "h5ad",
           arg = "group",
           call = rlang::caller_env()
         )
