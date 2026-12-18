@@ -169,7 +169,7 @@ print(rna_sce)
 ``` r
 
 sessionInfo()
-#> R Under development (unstable) (2026-12-15 r91103)
+#> R Under development (unstable) (2026-12-17 r91109)
 #> Platform: x86_64-pc-linux-gnu
 #> Running under: Ubuntu 26.04.1 LTS
 #> 
@@ -218,7 +218,7 @@ sessionInfo()
 #>  [45] bookdown_0.48               SummarizedExperiment_1.45.0
 #>  [47] knitr_1.52                  future.apply_1.21.0        
 #>  [49] IRanges_2.49.0              sctransform_0.4.3          
-#>  [51] Matrix_1.7-7                igraph_2.3.4               
+#>  [51] Matrix_1.7-8                igraph_2.3.4               
 #>  [53] tidyselect_1.2.1            abind_1.4-8                
 #>  [55] yaml_2.3.12                 codetools_0.2-20           
 #>  [57] curl_8.3.0                  listenv_1.2.0              
