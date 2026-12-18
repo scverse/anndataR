@@ -44,6 +44,11 @@ write_zarr_element <- function(
 ) {
   compression <- match.arg(compression)
 
+  # Reject keys that would escape the element before any path is built or
+  # deleted (see the unlink() below): a key like ".." in uns or a data frame
+  # column would otherwise remove directories outside the store.
+  check_element_path(name, "zarr")
+
   # Sparse matrices
   write_fun <-
     if (is.null(value)) {
