@@ -87,7 +87,7 @@ This diagram shows the main `R6` classes provided by the package:
 
 ``` r
 sessionInfo()
-R Under development (unstable) (2026-12-14 r91092)
+R Under development (unstable) (2026-12-15 r91103)
 Platform: x86_64-pc-linux-gnu
 Running under: Ubuntu 26.04.1 LTS
 
@@ -112,7 +112,7 @@ other attached packages:
 
 loaded via a namespace (and not attached):
  [1] digest_0.6.39       desc_1.4.3          R6_2.6.1           
- [4] bookdown_0.48       fastmap_1.2.0       xfun_0.63          
+ [4] bookdown_0.48       fastmap_1.2.0       xfun_0.64          
  [7] cachem_1.1.0        knitr_1.52          htmltools_0.5.9    
 [10] rmarkdown_2.32      lifecycle_1.0.5     cli_3.6.6          
 [13] sass_0.5.0          pkgdown_2.2.1       textshaping_1.1.0  

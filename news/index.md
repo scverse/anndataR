@@ -11,6 +11,14 @@
   argument, whose warning made every Zarr write noisy. Rarr now writes
   Zarr v2 arrays in column-major (`"F"`) order and Zarr v3 arrays in
   row-major (`"C"`) order; Python **anndata** reads both.
+- Fix
+  [`write_zarr()`](https://anndataR.scverse.org/reference/write_zarr.md)
+  deleting data outside the store, such as the other tables in a
+  SpatialData store, when a key in `uns`, a column name or a
+  [`write_elem()`](https://anndataR.scverse.org/reference/write_elem.md)
+  name has a `..` segment. Such names now raise an error, as in Python
+  **anndata**: `.` and `..` segments for Zarr, and `.` segments for
+  H5AD, which made the element unreadable.
 
 ## anndataR 1.4.0
 

@@ -235,7 +235,7 @@ or
 ``` r
 
 sessionInfo()
-#> R Under development (unstable) (2026-12-14 r91092)
+#> R Under development (unstable) (2026-12-15 r91103)
 #> Platform: x86_64-pc-linux-gnu
 #> Running under: Ubuntu 26.04.1 LTS
 #> 
@@ -261,14 +261,14 @@ sessionInfo()
 #> 
 #> loaded via a namespace (and not attached):
 #>   [1] pbapply_1.7-5       httr2_1.3.0         gridExtra_2.3.1    
-#>   [4] rlang_1.3.0         magrittr_2.0.5      Rarr_2.3.13        
+#>   [4] rlang_1.3.0         magrittr_2.0.5      Rarr_2.3.18        
 #>   [7] RcppAnnoy_0.0.23    otel_0.3.0          matrixStats_1.6.0  
 #>  [10] ggridges_0.5.7      compiler_4.7.0      paws.storage_0.11.0
 #>  [13] png_0.1-9           systemfonts_1.3.6   vctrs_0.7.4        
 #>  [16] reshape2_1.4.5      stringr_1.6.0       crayon_1.5.3       
 #>  [19] pkgconfig_2.0.3     fastmap_1.2.0       paws.common_0.9.0  
-#>  [22] rmarkdown_2.32      ragg_1.6.0          purrr_1.2.2        
-#>  [25] xfun_0.63           cachem_1.1.0        grumpy_1.0.0       
+#>  [22] rmarkdown_2.32      ragg_1.6.0          purrr_1.3.0        
+#>  [25] xfun_0.64           cachem_1.1.0        grumpy_1.0.0       
 #>  [28] jsonlite_2.0.0      rhdf5filters_1.27.0 Rhdf5lib_2.3.0     
 #>  [31] irlba_2.4.1         parallel_4.7.0      cluster_2.1.8.3    
 #>  [34] R6_2.6.1            ica_1.0-3           bslib_0.12.0       
@@ -278,19 +278,19 @@ sessionInfo()
 #>  [46] future.apply_1.21.0 R.utils_2.13.0      IRanges_2.49.0     
 #>  [49] sctransform_0.4.3   Matrix_1.7-7        igraph_2.3.4       
 #>  [52] tidyselect_1.2.1    abind_1.4-8         yaml_2.3.12        
-#>  [55] codetools_0.2-20    curl_8.3.0          listenv_1.1.0      
+#>  [55] codetools_0.2-20    curl_8.3.0          listenv_1.2.0      
 #>  [58] lattice_0.23-1      tibble_3.3.1        plyr_1.8.9         
 #>  [61] withr_3.0.3         S7_1.0.1            evaluate_1.0.5     
 #>  [64] Rtsne_0.17          future_1.83.0       fastDummies_1.7.6  
 #>  [67] desc_1.4.3          pillar_1.11.1       BiocManager_1.30.27
 #>  [70] KernSmooth_2.23-27  stats4_4.7.0        generics_0.1.4     
 #>  [73] RcppHNSW_0.7.0      S4Vectors_0.53.1    ggplot2_4.0.5      
-#>  [76] scales_1.4.0        globals_0.20.0      glue_1.8.1         
+#>  [76] scales_1.4.0        globals_0.21.0      glue_1.8.1         
 #>  [79] tools_4.7.0         RSpectra_0.16-2     RANN_2.6.3         
 #>  [82] fs_2.1.0            dotCall64_1.2       cowplot_1.2.0      
 #>  [85] rhdf5_2.59.5        grid_4.7.0          patchwork_1.3.2    
 #>  [88] cli_3.6.6           textshaping_1.1.0   spam_2.11-4        
-#>  [91] S4Arrays_1.15.3     dplyr_1.2.1         uwot_0.2.5         
+#>  [91] S4Arrays_1.15.5     dplyr_1.2.1         uwot_0.2.5         
 #>  [94] gtable_0.3.6        pls_2.9-0           R.methodsS3_1.8.2  
 #>  [97] sass_0.5.0          digest_0.6.39       progressr_1.1.0    
 #> [100] BiocGenerics_0.61.1 ggrepel_0.9.8       farver_2.1.2       

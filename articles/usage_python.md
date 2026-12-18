@@ -169,7 +169,7 @@ print(rna_sce)
 ``` r
 
 sessionInfo()
-#> R Under development (unstable) (2026-12-14 r91092)
+#> R Under development (unstable) (2026-12-15 r91103)
 #> Platform: x86_64-pc-linux-gnu
 #> Running under: Ubuntu 26.04.1 LTS
 #> 
@@ -205,9 +205,9 @@ sessionInfo()
 #>  [19] fastmap_1.2.0               dbplyr_2.6.1               
 #>  [21] XVector_0.55.0              rmarkdown_2.32             
 #>  [23] ragg_1.6.0                  bit_4.6.0                  
-#>  [25] purrr_1.2.2                 xfun_0.63                  
+#>  [25] purrr_1.3.0                 xfun_0.64                  
 #>  [27] cachem_1.1.0                jsonlite_2.0.0             
-#>  [29] blob_1.3.0                  DelayedArray_0.41.0        
+#>  [29] blob_1.3.0                  DelayedArray_0.41.1        
 #>  [31] irlba_2.4.1                 parallel_4.7.0             
 #>  [33] cluster_2.1.8.3             R6_2.6.1                   
 #>  [35] ica_1.0-3                   stringi_1.8.9              
@@ -221,7 +221,7 @@ sessionInfo()
 #>  [51] Matrix_1.7-7                igraph_2.3.4               
 #>  [53] tidyselect_1.2.1            abind_1.4-8                
 #>  [55] yaml_2.3.12                 codetools_0.2-20           
-#>  [57] curl_8.3.0                  listenv_1.1.0              
+#>  [57] curl_8.3.0                  listenv_1.2.0              
 #>  [59] plyr_1.8.9                  lattice_0.23-1             
 #>  [61] tibble_3.3.1                withr_3.0.3                
 #>  [63] Biobase_2.75.1              S7_1.0.1                   
@@ -234,14 +234,14 @@ sessionInfo()
 #>  [77] stats4_4.7.0                generics_0.1.4             
 #>  [79] RcppHNSW_0.7.0              sp_2.2-4                   
 #>  [81] S4Vectors_0.53.1            ggplot2_4.0.5              
-#>  [83] scales_1.4.0                globals_0.20.0             
+#>  [83] scales_1.4.0                globals_0.21.0             
 #>  [85] glue_1.8.1                  tools_4.7.0                
 #>  [87] RSpectra_0.16-2             RANN_2.6.3                 
 #>  [89] fs_2.1.0                    dotCall64_1.2              
 #>  [91] cowplot_1.2.0               grid_4.7.0                 
 #>  [93] SingleCellExperiment_1.37.1 patchwork_1.3.2            
 #>  [95] cli_3.6.6                   textshaping_1.1.0          
-#>  [97] spam_2.11-4                 S4Arrays_1.15.3            
+#>  [97] spam_2.11-4                 S4Arrays_1.15.5            
 #>  [99] dplyr_1.2.1                 uwot_0.2.5                 
 #> [101] gtable_0.3.6                pls_2.9-0                  
 #> [103] sass_0.5.0                  digest_0.6.39              
@@ -259,13 +259,13 @@ sessionInfo()
 ``` r
 
 reticulate::py_config()
-#> python:         /opt/hostedtoolcache/Python/3.14.10/x64/bin/python3
-#> libpython:      /opt/hostedtoolcache/Python/3.14.10/x64/lib/libpython3.14.so
-#> pythonhome:     /opt/hostedtoolcache/Python/3.14.10/x64:/opt/hostedtoolcache/Python/3.14.10/x64
-#> version:        3.14.10 (main, Oct 26 2026, 14:17:03) [GCC 15.2.0]
-#> numpy:          /opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/numpy
+#> python:         /opt/hostedtoolcache/Python/3.14.11/x64/bin/python3
+#> libpython:      /opt/hostedtoolcache/Python/3.14.11/x64/lib/libpython3.14.so
+#> pythonhome:     /opt/hostedtoolcache/Python/3.14.11/x64:/opt/hostedtoolcache/Python/3.14.11/x64
+#> version:        3.14.11 (main, Dec  9 2026, 00:29:10) [GCC 15.2.0]
+#> numpy:          /opt/hostedtoolcache/Python/3.14.11/x64/lib/python3.14/site-packages/numpy
 #> numpy_version:  2.5.5
-#> scanpy:         /opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/scanpy
+#> scanpy:         /opt/hostedtoolcache/Python/3.14.11/x64/lib/python3.14/site-packages/scanpy
 #> 
 #> NOTE: Python version was forced by RETICULATE_PYTHON
 
@@ -306,7 +306,7 @@ reticulate::py_list_packages()
 #> 33 pydantic-settings      2.16.4 pydantic-settings==2.16.4
 #> 34     pydantic_core      2.50.5     pydantic_core==2.50.5
 #> 35       pynndescent       0.8.0        pynndescent==0.8.0
-#> 36         pyparsing       3.3.3          pyparsing==3.3.3
+#> 36         pyparsing       3.3.4          pyparsing==3.3.4
 #> 37   python-dateutil       4.0.0    python-dateutil==4.0.0
 #> 38     python-dotenv       1.2.4      python-dotenv==1.2.4
 #> 39            PyYAML       6.0.5             PyYAML==6.0.5
@@ -318,7 +318,7 @@ reticulate::py_list_packages()
 #> 45     session-info2       0.4.2      session-info2==0.4.2
 #> 46       statsmodels      0.15.0       statsmodels==0.15.0
 #> 47     threadpoolctl       3.8.0      threadpoolctl==3.8.0
-#> 48              tqdm      4.70.1              tqdm==4.70.1
+#> 48              tqdm      4.70.2              tqdm==4.70.2
 #> 49 typing-inspection       0.4.5  typing-inspection==0.4.5
 #> 50 typing_extensions      4.16.0 typing_extensions==4.16.0
 #> 51            tzdata      2026.6            tzdata==2026.6
