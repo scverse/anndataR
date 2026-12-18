@@ -11,7 +11,10 @@
   argument, whose warning made every Zarr write noisy. Writing an empty
   integer array no longer warns either. Rarr now writes Zarr v2 arrays
   in column-major (`"F"`) order and Zarr v3 arrays in row-major (`"C"`)
-  order; Python **anndata** reads both.
+  order; Python **anndata** reads both (PR
+  [\#625](https://github.com/scverse/anndataR/issues/625), PR
+  [\#615](https://github.com/scverse/anndataR/issues/615),
+  Huber-group-EMBL/Rarr#352).
 - Fix
   [`write_zarr()`](https://anndataR.scverse.org/reference/write_zarr.md)
   deleting data outside the store, such as the other tables in a
@@ -19,7 +22,8 @@
   [`write_elem()`](https://anndataR.scverse.org/reference/write_elem.md)
   name has a `..` segment. Such names now raise an error, as in Python
   **anndata**: `.` and `..` segments for Zarr, and `.` segments for
-  H5AD, which made the element unreadable.
+  H5AD, which made the element unreadable (PR
+  [\#627](https://github.com/scverse/anndataR/issues/627)).
 - Fix
   [`write_zarr()`](https://anndataR.scverse.org/reference/write_zarr.md)
   writing scalars as arrays of length 1, which Python **anndata** read
@@ -31,7 +35,8 @@
   [`as_AnnData()`](https://anndataR.scverse.org/reference/as_AnnData.md)
   failing on a `SingleCellExperiment` with `DelayedArray` assays, such
   as one created from a backed `AnnData`, with `DelayedArray >= 0.41.1`,
-  which no longer exports [`t()`](https://rdrr.io/r/base/t.html).
+  which no longer exports [`t()`](https://rdrr.io/r/base/t.html) (PR
+  [\#629](https://github.com/scverse/anndataR/issues/629)).
 
 ## anndataR 1.4.0
 
