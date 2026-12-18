@@ -77,7 +77,9 @@ convert_nullable_boolean_array <- function(nullable_array) {
 convert_nullable_string_array <- function(nullable_array) {
   converted <- reticulate::py_to_r(nullable_array)
   if (!inherits(converted, "python.builtin.object")) {
-    return(unlist(converted))
+    # A 1-d array: a list with reticulate < 1.48.0, a character vector since.
+    # as.character() drops the dim that unlist() keeps on a character vector.
+    return(as.character(unlist(converted)))
   }
 
   # pandas StringArray has no `_mask`/`_data`
