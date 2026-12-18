@@ -35,6 +35,10 @@ write_h5ad_element <- function(
 ) {
   compression <- match.arg(compression)
 
+  # Reject "." keys, which HDF5 resolves to the parent group itself, before
+  # anything is written (".." is an ordinary name in HDF5)
+  check_element_path(name, "h5ad")
+
   # Materialize on write
   if (inherits(value, "DelayedArray")) {
     value <- if (DelayedArray::is_sparse(value)) {
