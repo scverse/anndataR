@@ -45,6 +45,8 @@ jobs:
       - name: Install Bencher CLI
         uses: bencherdev/bencher@v0.6.19
 
+      ## Latency is noisy, so it gets a t-test. Memory is the same from run to run,
+      ## so a t-test flags every change: alert on an increase of more than 5%.
       - name: Track PR benchmarks with Bencher
         run: |
           bencher run \
@@ -62,9 +64,9 @@ jobs:
             --threshold-max-sample-size 64 \
             --threshold-upper-boundary 0.99 \
             --threshold-measure memory \
-            --threshold-test t_test \
+            --threshold-test percentage \
             --threshold-max-sample-size 64 \
-            --threshold-upper-boundary 0.99 \
+            --threshold-upper-boundary 0.05 \
             --thresholds-reset \
             --err \
             --adapter json \
