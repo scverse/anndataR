@@ -5,12 +5,12 @@
 - Fix `write_zarr()` deleting data outside the store, such as the other tables in a SpatialData store, when a key in `uns`, a column name or a `write_elem()` name has a `..` segment. Such names now raise an error, as in Python **anndata**: `.` and `..` segments for Zarr, and `.` segments for H5AD, which made the element unreadable (PR #627).
 - Fix `write_zarr()` writing scalars as arrays of length 1, which Python **anndata** read back as 1-element arrays, e.g. the string `"['abc']"` instead of `"abc"`; scalars are now 0-dimensional arrays with shape `[]` (PR #615, issue #608).
 - Fix `as_AnnData()` failing on a `SingleCellExperiment` with `DelayedArray` assays, such as one created from a backed `AnnData`, with `DelayedArray >= 0.41.1`, which no longer exports `t()` (PR #629).
+- Don't read backed `obsm` matrices into memory when guessing the mapping in `as_SingleCellExperiment()` and `as_Seurat()` (PR #602).
 
 # anndataR 1.4.0
 
 - Add `read_elem()` and `write_elem()` for reading and writing single elements of H5AD files and Zarr stores (PR #582, issue #566).
 - Fix `read_h5ad()` and `read_zarr()` losing a whole element, e.g. all of `uns`, when one of its items can't be read. That item is now skipped with a warning naming it (PR #582, issue #583).
-- Don't read backed `obsm` matrices into memory when guessing the mapping in `as_SingleCellExperiment()` and `as_Seurat()` (PR #602).
 
 # anndataR 1.3.5
 
