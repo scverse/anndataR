@@ -385,7 +385,7 @@ HDF5AnnData <- R6::R6Class(
       shape = NULL,
       mode = c("a", "r", "r+", "w", "w-", "x"),
       backed = FALSE,
-      compression = c("none", "gzip", "lzf"),
+      compression = c("none", "gzip", "lzf", "zstd"),
       chunk_size = "auto",
       group = "/"
     ) {
@@ -538,6 +538,7 @@ HDF5AnnData <- R6::R6Class(
           is_adata = TRUE,
           node_info = function(path) hdf5_node_info(private$.hdf5_file, path),
           path = file,
+          format = "h5ad",
           arg = "group",
           call = rlang::caller_env()
         )
@@ -751,8 +752,8 @@ HDF5AnnData <- R6::R6Class(
 #' @param adata An `AnnData` object to be converted to [`HDF5AnnData`]
 #' @param file The file name (character) of the `.h5ad` file
 #' @param compression The compression algorithm to use when writing the
-#'   HDF5 file. Can be one of `"none"`, `"gzip"` or `"lzf"`. Defaults to
-#'   `"none"`.
+#'   HDF5 file. Can be one of `"none"`, `"gzip"`, `"lzf"` or `"zstd"`.
+#'   Defaults to `"none"`.
 #' @param chunk_size The target chunk size in bytes to use when writing
 #'   HDF5 datasets. When `"auto"` (default), the chunk size is determined
 #'   automatically using an algorithm that mimics h5py's auto-chunking
@@ -793,7 +794,7 @@ as_HDF5AnnData <- function(
   # nolint end: object_name_linter
   adata,
   file,
-  compression = c("none", "gzip", "lzf"),
+  compression = c("none", "gzip", "lzf", "zstd"),
   chunk_size = "auto",
   mode = c("w-", "r", "r+", "a", "w", "x"),
   backed = FALSE,
