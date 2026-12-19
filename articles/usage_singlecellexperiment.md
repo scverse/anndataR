@@ -339,7 +339,7 @@ or
 ``` r
 
 sessionInfo()
-#> R Under development (unstable) (2026-12-15 r91103)
+#> R Under development (unstable) (2026-12-17 r91109)
 #> Platform: x86_64-pc-linux-gnu
 #> Running under: Ubuntu 26.04.1 LTS
 #> 
@@ -374,7 +374,7 @@ sessionInfo()
 #>  [4] paws.common_0.9.0   digest_0.6.39       magrittr_2.0.5     
 #>  [7] evaluate_1.0.5      grid_4.7.0          bookdown_0.48      
 #> [10] fastmap_1.2.0       R.oo_1.27.1         jsonlite_2.0.0     
-#> [13] Matrix_1.7-7        R.utils_2.13.0      Rarr_2.3.18        
+#> [13] Matrix_1.7-8        R.utils_2.13.0      Rarr_2.3.18        
 #> [16] BiocManager_1.30.27 purrr_1.3.0         httr2_1.3.0        
 #> [19] textshaping_1.1.0   jquerylib_0.1.4     abind_1.4-8        
 #> [22] cli_3.6.6           crayon_1.5.3        rlang_1.3.0        
