@@ -83,10 +83,30 @@ jobs:
           echo "LDFLAGS += -L$(brew --prefix gettext)/lib -L$(brew --prefix openssl)/lib" >> ~/.R/Makevars
 
       - name: Setup R and Bioconductor
+        if: runner.os != 'Windows'
         uses: grimbough/bioc-actions/setup-bioc@v1
         with:
           bioc-version: ${{ needs.bioc-version.outputs.version }}
           bioc-mirror: ${{ matrix.config.bioc-mirror }}
+
+      ## TODO: R-devel on Windows looks for updates among both the binary and
+      ## the source packages, and stops when a binary package has no source
+      ## package, as is the case for part of Bioconductor 3.25. R 4.6 warns and
+      ## carries on. Go back to a single setup step for all platforms once
+      ## setup-bioc passes on Windows without this profile.
+      - name: Only consider binary packages while setting up R on Windows
+        if: runner.os == 'Windows'
+        shell: bash
+        run: echo 'options(pkgType = "binary")' > "$RUNNER_TEMP/Rprofile-setup"
+
+      - name: Setup R and Bioconductor (Windows)
+        if: runner.os == 'Windows'
+        uses: grimbough/bioc-actions/setup-bioc@v1
+        with:
+          bioc-version: ${{ needs.bioc-version.outputs.version }}
+          bioc-mirror: ${{ matrix.config.bioc-mirror }}
+        env:
+          R_PROFILE_USER: ${{ runner.temp }}/Rprofile-setup
 
       ## The R-universe has the devel versions, so don't use it for a release
       - name: Add the Bioconductor R-universe
