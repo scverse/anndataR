@@ -87,7 +87,7 @@ This diagram shows the main `R6` classes provided by the package:
 
 ``` r
 sessionInfo()
-R Under development (unstable) (2026-12-17 r91109)
+R Under development (unstable) (2026-12-22 r91143)
 Platform: x86_64-pc-linux-gnu
 Running under: Ubuntu 26.04.1 LTS
 
@@ -113,12 +113,12 @@ other attached packages:
 loaded via a namespace (and not attached):
  [1] digest_0.6.39       desc_1.4.3          R6_2.6.1           
  [4] bookdown_0.48       fastmap_1.2.0       xfun_0.64          
- [7] cachem_1.1.0        knitr_1.52          htmltools_0.5.9    
-[10] rmarkdown_2.32      lifecycle_1.0.5     cli_3.6.6          
+ [7] cachem_1.1.0        knitr_1.53          htmltools_0.5.9    
+[10] rmarkdown_2.33      lifecycle_1.0.5     cli_3.6.6          
 [13] sass_0.5.0          pkgdown_2.2.1       textshaping_1.1.0  
 [16] jquerylib_0.1.4     systemfonts_1.3.6   compiler_4.7.0     
 [19] tools_4.7.0         ragg_1.6.0          bslib_0.12.0       
 [22] evaluate_1.0.5      yaml_2.3.12         BiocManager_1.30.27
-[25] otel_0.3.0          jsonlite_2.0.0      rlang_1.3.0        
+[25] otel_0.3.0          jsonlite_2.1.0      rlang_1.3.0        
 [28] fs_2.1.0           
 ```

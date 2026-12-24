@@ -169,7 +169,7 @@ print(rna_sce)
 ``` r
 
 sessionInfo()
-#> R Under development (unstable) (2026-12-17 r91109)
+#> R Under development (unstable) (2026-12-22 r91143)
 #> Platform: x86_64-pc-linux-gnu
 #> Running under: Ubuntu 26.04.1 LTS
 #> 
@@ -203,10 +203,10 @@ sessionInfo()
 #>  [15] vctrs_0.7.4                 reshape2_1.4.5             
 #>  [17] stringr_1.6.0               pkgconfig_2.0.3            
 #>  [19] fastmap_1.2.0               dbplyr_2.6.1               
-#>  [21] XVector_0.55.0              rmarkdown_2.32             
+#>  [21] XVector_0.55.0              rmarkdown_2.33             
 #>  [23] ragg_1.6.0                  bit_4.6.0                  
 #>  [25] purrr_1.3.0                 xfun_0.64                  
-#>  [27] cachem_1.1.0                jsonlite_2.0.0             
+#>  [27] cachem_1.1.0                jsonlite_2.1.0             
 #>  [29] blob_1.3.0                  DelayedArray_0.41.1        
 #>  [31] irlba_2.4.1                 parallel_4.7.0             
 #>  [33] cluster_2.1.8.3             R6_2.6.1                   
@@ -215,8 +215,8 @@ sessionInfo()
 #>  [39] parallelly_1.50.0           GenomicRanges_1.67.0       
 #>  [41] jquerylib_0.1.4             scattermore_1.2            
 #>  [43] Rcpp_1.1.2                  Seqinfo_1.5.0              
-#>  [45] bookdown_0.48               SummarizedExperiment_1.45.0
-#>  [47] knitr_1.52                  future.apply_1.21.0        
+#>  [45] bookdown_0.48               SummarizedExperiment_1.45.1
+#>  [47] knitr_1.53                  future.apply_1.21.0        
 #>  [49] IRanges_2.49.0              sctransform_0.4.3          
 #>  [51] Matrix_1.7-8                igraph_2.3.4               
 #>  [53] tidyselect_1.2.1            abind_1.4-8                
@@ -233,7 +233,7 @@ sessionInfo()
 #>  [75] Seurat_6.0.1                KernSmooth_2.23-27         
 #>  [77] stats4_4.7.0                generics_0.1.4             
 #>  [79] RcppHNSW_0.7.0              sp_2.2-4                   
-#>  [81] S4Vectors_0.53.1            ggplot2_4.0.5              
+#>  [81] S4Vectors_0.53.2            ggplot2_4.0.5              
 #>  [83] scales_1.4.0                globals_0.21.0             
 #>  [85] glue_1.8.1                  tools_4.7.0                
 #>  [87] RSpectra_0.16-2             RANN_2.6.3                 
@@ -245,7 +245,7 @@ sessionInfo()
 #>  [99] dplyr_1.2.1                 uwot_0.2.5                 
 #> [101] gtable_0.3.6                pls_2.9-0                  
 #> [103] sass_0.5.0                  digest_0.6.39              
-#> [105] progressr_1.1.0             BiocGenerics_0.61.1        
+#> [105] progressr_1.2.0             BiocGenerics_0.61.1        
 #> [107] SparseArray_1.15.0          ggrepel_0.9.8              
 #> [109] SeuratObject_5.4.0          farver_2.1.2               
 #> [111] memoise_2.0.1               htmltools_0.5.9            
@@ -296,7 +296,7 @@ reticulate::py_list_packages()
 #> 23           natsort       8.4.0            natsort==8.4.0
 #> 24          networkx         3.7             networkx==3.7
 #> 25             numba      0.68.1             numba==0.68.1
-#> 26         numcodecs      0.17.1         numcodecs==0.17.1
+#> 26         numcodecs      0.18.0         numcodecs==0.18.0
 #> 27             numpy       2.5.5              numpy==2.5.5
 #> 28         packaging        26.4           packaging==26.4
 #> 29            pandas       3.1.2             pandas==3.1.2
@@ -305,7 +305,7 @@ reticulate::py_list_packages()
 #> 32          pydantic      2.14.4          pydantic==2.14.4
 #> 33 pydantic-settings      2.16.4 pydantic-settings==2.16.4
 #> 34     pydantic_core      2.50.5     pydantic_core==2.50.5
-#> 35       pynndescent       0.8.1        pynndescent==0.8.1
+#> 35       pynndescent       0.8.2        pynndescent==0.8.2
 #> 36         pyparsing       3.3.4          pyparsing==3.3.4
 #> 37   python-dateutil       4.0.0    python-dateutil==4.0.0
 #> 38     python-dotenv       1.2.4      python-dotenv==1.2.4
@@ -324,5 +324,5 @@ reticulate::py_list_packages()
 #> 51            tzdata      2026.6            tzdata==2026.6
 #> 52        umap-learn       0.6.1         umap-learn==0.6.1
 #> 53             wrapt  2.6.0.dev1         wrapt==2.6.0.dev1
-#> 54              zarr       3.4.2               zarr==3.4.2
+#> 54              zarr       3.5.0               zarr==3.5.0
 ```

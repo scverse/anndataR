@@ -339,7 +339,7 @@ or
 ``` r
 
 sessionInfo()
-#> R Under development (unstable) (2026-12-17 r91109)
+#> R Under development (unstable) (2026-12-22 r91143)
 #> Platform: x86_64-pc-linux-gnu
 #> Running under: Ubuntu 26.04.1 LTS
 #> 
@@ -361,10 +361,10 @@ sessionInfo()
 #> [8] base     
 #> 
 #> other attached packages:
-#>  [1] SingleCellExperiment_1.37.1 SummarizedExperiment_1.45.0
+#>  [1] SingleCellExperiment_1.37.1 SummarizedExperiment_1.45.1
 #>  [3] Biobase_2.75.1              GenomicRanges_1.67.0       
 #>  [5] Seqinfo_1.5.0               IRanges_2.49.0             
-#>  [7] S4Vectors_0.53.1            BiocGenerics_0.61.1        
+#>  [7] S4Vectors_0.53.2            BiocGenerics_0.61.1        
 #>  [9] generics_0.1.4              MatrixGenerics_1.27.0      
 #> [11] matrixStats_1.6.0           anndataR_1.5.0             
 #> [13] BiocStyle_2.43.1           
@@ -373,8 +373,8 @@ sessionInfo()
 #>  [1] sass_0.5.0          SparseArray_1.15.0  lattice_0.23-1     
 #>  [4] paws.common_0.9.0   digest_0.6.39       magrittr_2.0.5     
 #>  [7] evaluate_1.0.5      grid_4.7.0          bookdown_0.48      
-#> [10] fastmap_1.2.0       R.oo_1.27.1         jsonlite_2.0.0     
-#> [13] Matrix_1.7-8        R.utils_2.13.0      Rarr_2.3.18        
+#> [10] fastmap_1.2.0       R.oo_1.27.1         jsonlite_2.1.0     
+#> [13] Matrix_1.7-8        R.utils_2.13.0      Rarr_2.3.19        
 #> [16] BiocManager_1.30.27 purrr_1.3.0         httr2_1.3.0        
 #> [19] textshaping_1.1.0   jquerylib_0.1.4     abind_1.4-8        
 #> [22] cli_3.6.6           crayon_1.5.3        rlang_1.3.0        
@@ -383,10 +383,10 @@ sessionInfo()
 #> [31] otel_0.3.0          S4Arrays_1.15.5     tools_4.7.0        
 #> [34] Rhdf5lib_2.3.0      grumpy_1.0.0        curl_8.3.0         
 #> [37] reticulate_1.48.0   vctrs_0.7.4         R6_2.6.1           
-#> [40] png_0.1-9           lifecycle_1.0.5     rhdf5_2.59.5       
+#> [40] png_0.1-9           lifecycle_1.0.5     rhdf5_2.59.6       
 #> [43] fs_2.1.0            ragg_1.6.0          desc_1.4.3         
 #> [46] pkgdown_2.2.1       bslib_0.12.0        glue_1.8.1         
 #> [49] Rcpp_1.1.2          systemfonts_1.3.6   xfun_0.64          
-#> [52] paws.storage_0.11.0 rhdf5filters_1.27.0 knitr_1.52         
-#> [55] htmltools_0.5.9     rmarkdown_2.32      compiler_4.7.0
+#> [52] paws.storage_0.11.0 rhdf5filters_1.27.0 knitr_1.53         
+#> [55] htmltools_0.5.9     rmarkdown_2.33      compiler_4.7.0
 ```

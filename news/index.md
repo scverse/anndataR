@@ -37,6 +37,11 @@
   as one created from a backed `AnnData`, with `DelayedArray >= 0.41.1`,
   which no longer exports [`t()`](https://rdrr.io/r/base/t.html) (PR
   [\#629](https://github.com/scverse/anndataR/issues/629)).
+- Compare values, shapes and data types in the roundtrip tests where
+  Python **anndata** reads what anndataR wrote: `expect_equal_py()` only
+  compared the Python type. The differences this brings up are recorded
+  in `inst/known_issues.yaml` (PR
+  [\#633](https://github.com/scverse/anndataR/issues/633)).
 
 ## anndataR 1.4.0
 

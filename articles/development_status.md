@@ -166,6 +166,72 @@ Investigate if this is a problem or not.
 Guess the encoding from the kind of node, as Python anndata does, as
 part of reading files from older anndata versions (issue
 
+### Issue: An integer sparse matrix is read as a `dgCMatrix` or `dgRMatrix`, which hold doubles, so it is written back as float64 (listed in issue
+
+- Affected backend: `HDF5AnnData`, `ZarrAnnData`
+- Affected slot(s): `X`, `layers`, `obsm`, `varm`, `obsp`, `varp`,
+  `uns`, `uns_nested`
+- Affected dtype(s): `integer_csparse`, `integer_rsparse`
+- Probable cause: write
+- To investigate: TRUE
+- To fix: FALSE
+
+#### Error message
+
+    Python objects are not equal.
+    AssertionError: value: dtype is float64, expected int64
+
+#### Proposed solution
+
+Decide whether to accept this, or to keep the type with a matrix class
+that holds integers (issue
+
+### Issue: Integers are written to Zarr in the narrowest type that holds the values (uint8, uint16, …), where `write_h5ad()` and Python anndata write int64. Python then computes in that type, and values can overflow.
+
+- Affected backend: `ZarrAnnData`
+- Affected slot(s): `X`, `layers`, `obs`, `var`, `obsm`, `varm`, `obsp`,
+  `varp`, `uns`, `uns_nested`
+- Affected dtype(s): `integer_matrix`, `integer_matrix_3d`,
+  `integer_array`, `nullable_integer_array`, `df_integer_array`,
+  `df_nullable_integer_array`
+- Probable cause: write
+- To investigate: FALSE
+- To fix: TRUE
+
+#### Error message
+
+    Python objects are not equal.
+    AssertionError: value: dtype is uint8, expected int64
+
+#### Proposed solution
+
+Pass `data_type` to Rarr, so that integers are written as int64, as
+[`write_h5ad()`](https://anndataR.scverse.org/reference/write_h5ad.md)
+does.
+
+### Issue: With pandas 3, Python anndata writes a string column as a `nullable-string-array`. anndataR reads it as a character vector, and writes a character vector without `NA` as a `string-array`. Python reads that from Zarr as an `object` column and no longer as a `str` column; from H5AD, pandas infers `str` again.
+
+- Affected backend: `ZarrAnnData`
+- Affected slot(s): `obs`, `var`, `obsm`, `varm`
+- Affected dtype(s): `string_array`, `df_string_array`
+- Probable cause: write
+- To investigate: TRUE
+- To fix: FALSE
+
+#### Error message
+
+    Python objects are not equal.
+    AssertionError: value: Attributes of DataFrame.iloc[:, 0] (column name="string_array") are different
+
+    Attribute "dtype" are different
+    [left]:  object
+    [right]: <StringDtype(na_value=nan)>
+
+#### Proposed solution
+
+Decide whether a character column of a data frame is written as a
+`nullable-string-array`, as pandas 3 does.
+
 ## Session info
 
 ``` r
@@ -173,7 +239,7 @@ part of reading files from older anndata versions (issue
 sessionInfo()
 ```
 
-    ## R Under development (unstable) (2026-12-17 r91109)
+    ## R Under development (unstable) (2026-12-22 r91143)
     ## Platform: x86_64-pc-linux-gnu
     ## Running under: Ubuntu 26.04.1 LTS
     ## 
@@ -195,14 +261,14 @@ sessionInfo()
     ## 
     ## other attached packages:
     ## [1] tidyr_1.3.2      dplyr_1.2.1      purrr_1.3.0      stringr_1.6.0   
-    ## [5] rprojroot_2.1.2  knitr_1.52       tibble_3.3.1     BiocStyle_2.43.1
+    ## [5] rprojroot_2.1.2  knitr_1.53       tibble_3.3.1     BiocStyle_2.43.1
     ## 
     ## loaded via a namespace (and not attached):
     ##  [1] vctrs_0.7.4         cli_3.6.6           rlang_1.3.0        
     ##  [4] xfun_0.64           stringi_1.8.9       otel_0.3.0         
-    ##  [7] generics_0.1.4      textshaping_1.1.0   jsonlite_2.0.0     
+    ##  [7] generics_0.1.4      textshaping_1.1.0   jsonlite_2.1.0     
     ## [10] glue_1.8.1          htmltools_0.5.9     ragg_1.6.0         
-    ## [13] sass_0.5.0          rmarkdown_2.32      evaluate_1.0.5     
+    ## [13] sass_0.5.0          rmarkdown_2.33      evaluate_1.0.5     
     ## [16] jquerylib_0.1.4     fastmap_1.2.0       yaml_2.3.12        
     ## [19] lifecycle_1.0.5     bookdown_0.48       BiocManager_1.30.27
     ## [22] compiler_4.7.0      fs_2.1.0            pkgconfig_2.0.3    

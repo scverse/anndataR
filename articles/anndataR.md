@@ -599,7 +599,7 @@ citation("anndataR")
 ``` r
 
 sessionInfo()
-#> R Under development (unstable) (2026-12-17 r91109)
+#> R Under development (unstable) (2026-12-22 r91143)
 #> Platform: x86_64-pc-linux-gnu
 #> Running under: Ubuntu 26.04.1 LTS
 #> 
@@ -622,9 +622,9 @@ sessionInfo()
 #> 
 #> other attached packages:
 #>  [1] anndataR_1.5.0              SingleCellExperiment_1.37.1
-#>  [3] SummarizedExperiment_1.45.0 Biobase_2.75.1             
+#>  [3] SummarizedExperiment_1.45.1 Biobase_2.75.1             
 #>  [5] GenomicRanges_1.67.0        Seqinfo_1.5.0              
-#>  [7] IRanges_2.49.0              S4Vectors_0.53.1           
+#>  [7] IRanges_2.49.0              S4Vectors_0.53.2           
 #>  [9] BiocGenerics_0.61.1         generics_0.1.4             
 #> [11] MatrixGenerics_1.27.0       matrixStats_1.6.0          
 #> [13] SeuratObject_5.4.0          sp_2.2-4                   
@@ -632,21 +632,21 @@ sessionInfo()
 #> 
 #> loaded via a namespace (and not attached):
 #>   [1] pbapply_1.7-5       httr2_1.3.0         gridExtra_2.3.1    
-#>   [4] rlang_1.3.0         magrittr_2.0.5      Rarr_2.3.18        
+#>   [4] rlang_1.3.0         magrittr_2.0.5      Rarr_2.3.19        
 #>   [7] RcppAnnoy_0.0.23    otel_0.3.0          ggridges_0.5.7     
 #>  [10] compiler_4.7.0      paws.storage_0.11.0 reshape2_1.4.5     
 #>  [13] png_0.1-9           systemfonts_1.3.6   vctrs_0.7.4        
 #>  [16] stringr_1.6.0       crayon_1.5.3        pkgconfig_2.0.3    
 #>  [19] fastmap_1.2.0       XVector_0.55.0      paws.common_0.9.0  
-#>  [22] rmarkdown_2.32      ragg_1.6.0          purrr_1.3.0        
+#>  [22] rmarkdown_2.33      ragg_1.6.0          purrr_1.3.0        
 #>  [25] xfun_0.64           cachem_1.1.0        grumpy_1.0.0       
-#>  [28] jsonlite_2.0.0      rhdf5filters_1.27.0 DelayedArray_0.41.1
+#>  [28] jsonlite_2.1.0      rhdf5filters_1.27.0 DelayedArray_0.41.1
 #>  [31] Rhdf5lib_2.3.0      irlba_2.4.1         parallel_4.7.0     
 #>  [34] cluster_2.1.8.3     R6_2.6.1            ica_1.0-3          
 #>  [37] stringi_1.8.9       bslib_0.12.0        RColorBrewer_1.1-3 
 #>  [40] reticulate_1.48.0   parallelly_1.50.0   scattermore_1.2    
 #>  [43] jquerylib_0.1.4     Rcpp_1.1.2          bookdown_0.48      
-#>  [46] knitr_1.52          future.apply_1.21.0 R.utils_2.13.0     
+#>  [46] knitr_1.53          future.apply_1.21.0 R.utils_2.13.0     
 #>  [49] sctransform_0.4.3   Matrix_1.7-8        igraph_2.3.4       
 #>  [52] tidyselect_1.2.1    abind_1.4-8         yaml_2.3.12        
 #>  [55] codetools_0.2-20    curl_8.3.0          listenv_1.2.0      
@@ -658,12 +658,12 @@ sessionInfo()
 #>  [73] ggplot2_4.0.5       scales_1.4.0        globals_0.21.0     
 #>  [76] glue_1.8.1          tools_4.7.0         RSpectra_0.16-2    
 #>  [79] RANN_2.6.3          fs_2.1.0            dotCall64_1.2      
-#>  [82] cowplot_1.2.0       rhdf5_2.59.5        grid_4.7.0         
+#>  [82] cowplot_1.2.0       rhdf5_2.59.6        grid_4.7.0         
 #>  [85] patchwork_1.3.2     cli_3.6.6           textshaping_1.1.0  
 #>  [88] spam_2.11-4         S4Arrays_1.15.5     dplyr_1.2.1        
 #>  [91] uwot_0.2.5          gtable_0.3.6        pls_2.9-0          
 #>  [94] R.methodsS3_1.8.2   sass_0.5.0          digest_0.6.39      
-#>  [97] progressr_1.1.0     SparseArray_1.15.0  ggrepel_0.9.8      
+#>  [97] progressr_1.2.0     SparseArray_1.15.0  ggrepel_0.9.8      
 #> [100] farver_2.1.2        R.oo_1.27.1         htmltools_0.5.9    
 #> [103] pkgdown_2.2.1       lifecycle_1.0.5     httr_1.4.9         
 #> [106] MASS_7.3-66
