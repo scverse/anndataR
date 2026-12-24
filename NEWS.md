@@ -5,7 +5,7 @@
 - Fix `write_zarr()` deleting data outside the store, such as the other tables in a SpatialData store, when a key in `uns`, a column name or a `write_elem()` name has a `..` segment. Such names now raise an error, as in Python **anndata**: `.` and `..` segments for Zarr, and `.` segments for H5AD, which made the element unreadable (PR #627).
 - Fix `write_zarr()` writing scalars as arrays of length 1, which Python **anndata** read back as 1-element arrays, e.g. the string `"['abc']"` instead of `"abc"`; scalars are now 0-dimensional arrays with shape `[]` (PR #615, issue #608).
 - Fix `as_AnnData()` failing on a `SingleCellExperiment` with `DelayedArray` assays, such as one created from a backed `AnnData`, with `DelayedArray >= 0.41.1`, which no longer exports `t()` (PR #629).
-- Compare values, shapes and data types in the roundtrip tests where Python **anndata** reads what anndataR wrote: `expect_equal_py()` only compared the Python type. The differences this brings up are recorded in `inst/known_issues.yaml`.
+- Compare values, shapes and data types in the roundtrip tests where Python **anndata** reads what anndataR wrote: `expect_equal_py()` only compared the Python type. The differences this brings up are recorded in `inst/known_issues.yaml` (PR #633).
 
 # anndataR 1.4.0
 
