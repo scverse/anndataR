@@ -42,6 +42,14 @@
   compared the Python type. The differences this brings up are recorded
   in `inst/known_issues.yaml` (PR
   [\#633](https://github.com/scverse/anndataR/issues/633)).
+- Fix
+  [`write_zarr()`](https://anndataR.scverse.org/reference/write_zarr.md)
+  writing integers in the narrowest type that holds the values,
+  e.g. uint8 for `c(200L, 100L)`. Python computes in the type it reads,
+  so adding such an array to itself gave 144 and 200. Integers are now
+  written as int64 and the indices of sparse matrices as int32, as
+  [`write_h5ad()`](https://anndataR.scverse.org/reference/write_h5ad.md)
+  does (PR [\#634](https://github.com/scverse/anndataR/issues/634)).
 
 ## anndataR 1.4.0
 

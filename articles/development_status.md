@@ -186,29 +186,6 @@ part of reading files from older anndata versions (issue
 Decide whether to accept this, or to keep the type with a matrix class
 that holds integers (issue
 
-### Issue: Integers are written to Zarr in the narrowest type that holds the values (uint8, uint16, …), where `write_h5ad()` and Python anndata write int64. Python then computes in that type, and values can overflow.
-
-- Affected backend: `ZarrAnnData`
-- Affected slot(s): `X`, `layers`, `obs`, `var`, `obsm`, `varm`, `obsp`,
-  `varp`, `uns`, `uns_nested`
-- Affected dtype(s): `integer_matrix`, `integer_matrix_3d`,
-  `integer_array`, `nullable_integer_array`, `df_integer_array`,
-  `df_nullable_integer_array`
-- Probable cause: write
-- To investigate: FALSE
-- To fix: TRUE
-
-#### Error message
-
-    Python objects are not equal.
-    AssertionError: value: dtype is uint8, expected int64
-
-#### Proposed solution
-
-Pass `data_type` to Rarr, so that integers are written as int64, as
-[`write_h5ad()`](https://anndataR.scverse.org/reference/write_h5ad.md)
-does.
-
 ### Issue: With pandas 3, Python anndata writes a string column as a `nullable-string-array`. anndataR reads it as a character vector, and writes a character vector without `NA` as a `string-array`. Python reads that from Zarr as an `object` column and no longer as a `str` column; from H5AD, pandas infers `str` again.
 
 - Affected backend: `ZarrAnnData`
@@ -239,7 +216,7 @@ Decide whether a character column of a data frame is written as a
 sessionInfo()
 ```
 
-    ## R Under development (unstable) (2026-12-22 r91143)
+    ## R Under development (unstable) (2026-12-23 r91149)
     ## Platform: x86_64-pc-linux-gnu
     ## Running under: Ubuntu 26.04.1 LTS
     ## 
