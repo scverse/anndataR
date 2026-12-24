@@ -10,6 +10,7 @@
 #' @importFrom rlang `%||%`
 #' @importFrom stats setNames
 #' @importFrom utils tail
+#' @importFrom BiocGenerics type
 ## usethis namespace: end
 NULL
 
