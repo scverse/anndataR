@@ -15,6 +15,8 @@
 #' @param stop_on_error Whether to stop on error or generate a warning instead
 #' @param force_array Whether to always write length-1 character, numeric and
 #'   logical values as arrays instead of scalars (e.g. for data frame columns)
+#' @param nullable_strings Whether to always write character vectors as
+#'   nullable string arrays, as pandas does for the columns of a data frame
 #' @param ... Additional arguments passed to writing functions
 #'
 #' @noRd
@@ -40,6 +42,7 @@ write_zarr_element <- function(
   zarr_format,
   stop_on_error = FALSE,
   force_array = FALSE,
+  nullable_strings = FALSE,
   ...
 ) {
   compression <- match.arg(compression)
@@ -68,7 +71,7 @@ write_zarr_element <- function(
       }
     } else if (is.character(value)) {
       # Character values
-      if (anyNA(value) && length(dim(value)) <= 1) {
+      if ((nullable_strings || anyNA(value)) && length(dim(value)) <= 1) {
         write_zarr_nullable_string
       } else if (!force_array && length(value) == 1 && !is.matrix(value)) {
         write_zarr_string_scalar
@@ -433,7 +436,7 @@ write_zarr_nullable_string <- function(
 
   Rarr::write_zarr_attributes(
     file.path(store, name),
-    new.zattrs = list(`na-value` = "NA"),
+    new.zattrs = list(`na-value` = "NaN"),
     zarr_version = zarr_format
   )
 }
@@ -674,7 +677,8 @@ write_zarr_data_frame <- function(
       paste0(name, "/", col),
       compression,
       zarr_format,
-      force_array = TRUE
+      force_array = TRUE,
+      nullable_strings = TRUE
     )
   }
 
