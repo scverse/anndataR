@@ -15,8 +15,9 @@
 #' @param stop_on_error Whether to stop on error or generate a warning instead
 #' @param force_array Whether to always write length-1 character, numeric and
 #'   logical values as arrays instead of scalars (e.g. for data frame columns)
-#' @param nullable_strings Whether to always write character vectors as
-#'   nullable string arrays, as pandas does for the columns of a data frame
+#' @param nullable_strings Whether to write character vectors the way pandas
+#'   writes the string columns of a data frame: always as nullable string
+#'   arrays, with `NaN` as the missing value
 #' @param ... Additional arguments passed to writing functions
 #'
 #' @noRd
@@ -71,7 +72,9 @@ write_zarr_element <- function(
       }
     } else if (is.character(value)) {
       # Character values
-      if ((nullable_strings || anyNA(value)) && length(dim(value)) <= 1) {
+      if (nullable_strings && length(dim(value)) <= 1) {
+        function(...) write_zarr_nullable_string(..., na_value = "NaN")
+      } else if (anyNA(value) && length(dim(value)) <= 1) {
         write_zarr_nullable_string
       } else if (!force_array && length(value) == 1 && !is.matrix(value)) {
         write_zarr_string_scalar
@@ -395,6 +398,9 @@ write_zarr_nullable_integer <- function(
 #'
 #' @inheritParams write_zarr_element
 #' @inheritParams write_zarr_encoding version
+#' @param na_value The missing value Python reads the array with: `"NA"` for
+#'   `pd.NA`, the default of a pandas string array, or `"NaN"`, the default
+#'   of a string column
 #'
 #' @noRd
 write_zarr_nullable_string <- function(
@@ -403,8 +409,11 @@ write_zarr_nullable_string <- function(
   name,
   compression,
   zarr_format,
-  version = "0.1.0"
+  version = "0.1.0",
+  na_value = c("NA", "NaN")
 ) {
+  na_value <- match.arg(na_value)
+
   # write mask and values
   Rarr::write_zarr_group(store, name, zarr_version = zarr_format)
   value_no_na <- value
@@ -436,7 +445,7 @@ write_zarr_nullable_string <- function(
 
   Rarr::write_zarr_attributes(
     file.path(store, name),
-    new.zattrs = list(`na-value` = "NaN"),
+    new.zattrs = list(`na-value` = na_value),
     zarr_version = zarr_format
   )
 }

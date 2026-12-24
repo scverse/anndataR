@@ -344,6 +344,7 @@ for (zarr_format in c(2, 3)) {
           file.path(store, "string_scalar_na")
         )
         expect_equal(attrs[["encoding-type"]], "nullable-string-array")
+        expect_equal(attrs[["na-value"]], "NA")
       })
 
       test_that("Writing Zarr numeric scalars works", {

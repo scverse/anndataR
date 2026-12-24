@@ -225,6 +225,7 @@ test_that("Writing H5AD nullable strings works", {
   )
   expect_true(all(c("encoding-type", "encoding-version") %in% names(attrs)))
   expect_equal(attrs[["encoding-type"]], "nullable-string-array")
+  expect_equal(attrs[["na-value"]], "NA")
 
   array <- read_h5ad_nullable_string(hdf5_file, "nullable_string")
   expect_equal(array, nullable)
