@@ -38,6 +38,13 @@
 #' `option(anndataR.write_null = FALSE)`. This may be required to allow the file
 #' to be read by older versions of Python **anndata**.
 #'
+#' ## String columns
+#'
+#' Character columns of data frames (`obs`, `var`, and data frames in `obsm`,
+#' `varm` and `uns`) are written as `nullable-string-array`, as Python
+#' **anndata** does with **pandas** 3. Python **anndata** older than 0.11 can't
+#' read this encoding.
+#'
 #' @return `path` invisibly
 #' @export
 #'
