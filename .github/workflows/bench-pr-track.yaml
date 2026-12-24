@@ -43,7 +43,7 @@ jobs:
             core.exportVariable("PR_NUMBER", prEvent.number);
 
       - name: Install Bencher CLI
-        uses: bencherdev/bencher@v0.6.19
+        uses: bencherdev/bencher@v0.6.21
 
       ## Latency is noisy, so it gets a t-test. Memory is the same from run to run,
       ## so a t-test flags every change: alert on an increase of more than 5%.
