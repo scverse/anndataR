@@ -228,7 +228,8 @@ write_zarr_dense_array <- function(
     name,
     value,
     compression,
-    zarr_format = zarr_format
+    zarr_format = zarr_format,
+    data_type = if (is.integer(value)) "int64"
   )
 
   # Write attributes
@@ -370,7 +371,8 @@ write_zarr_nullable_integer <- function(
     paste0(name, "/values"),
     value_no_na,
     compression,
-    zarr_format = zarr_format
+    zarr_format = zarr_format,
+    data_type = "int64"
   )
   zarr_write_compressed(
     store,
@@ -771,6 +773,9 @@ write_empty_zarr <- function(
 #'
 #' @inheritParams write_zarr_element
 #' @inheritParams write_zarr_encoding version
+#' @param data_type Data type to write, see [Rarr::write_zarr_array()]. By
+#'   default integers are written as int32, as rhdf5 does, and other values in
+#'   the type Rarr chooses for their storage mode.
 #'
 #' @noRd
 #'
@@ -789,16 +794,24 @@ zarr_write_compressed <- function(
     "lz4",
     "none"
   ),
-  zarr_format
+  zarr_format,
+  data_type = NULL
 ) {
   dims <- dim(value) %||% length(value)
   data <- array(data = value, dim = dims)
+
+  # Without a data type, Rarr writes integers in the narrowest type that holds
+  # the values, e.g. uint8, and Python computes in the type it reads
+  if (is.null(data_type)) {
+    data_type <- if (is.integer(data)) "int32" else storage.mode(data)
+  }
 
   # Rarr requires strictly positive chunk dimensions
   Rarr::write_zarr_array(
     data,
     zarr_array_path = file.path(store, name),
     chunk_dim = ifelse(dims == 0, 1, dims),
+    data_type = data_type,
     compressor = .get_compressor(compression),
     zarr_version = zarr_format
   )
@@ -820,7 +833,7 @@ write_zarr_scalar <- function(store, name, value, compression, zarr_format) {
     zarr_array_path = file.path(store, name),
     dim = integer(0L),
     chunk_dim = integer(0L),
-    data_type = storage.mode(value),
+    data_type = if (is.integer(value)) "int64" else storage.mode(value),
     compressor = .get_compressor(compression),
     zarr_version = zarr_format
   )
