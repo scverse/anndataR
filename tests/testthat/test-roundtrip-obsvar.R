@@ -133,7 +133,7 @@ for (fmt in roundtrip_formats(ad)) {
           {
             msg <- message_if_known(
               backend = fmt_config$backend,
-              slot = c("obsp", "varp"),
+              slot = c("obs", "var"),
               dtype = name,
               process = c("read", "write"),
               known_issues = known_issues
