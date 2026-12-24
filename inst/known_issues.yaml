@@ -56,24 +56,3 @@ known_issues:
     proposed_solution: Decide whether to accept this, or to keep the type with a matrix class that holds integers (issue #382).
     to_investigate: True
     to_fix: False
-  - backend: ZarrAnnData
-    slot:
-      - obs
-      - var
-      - obsm
-      - varm
-    dtype:
-      - string_array
-      - df_string_array
-    process: [write]
-    error_message: |-
-      Python objects are not equal.
-      AssertionError: value: Attributes of DataFrame.iloc[:, 0] (column name="string_array") are different
-
-      Attribute "dtype" are different
-      [left]:  object
-      [right]: <StringDtype(na_value=nan)>
-    description: With pandas 3, Python anndata writes a string column as a `nullable-string-array`. anndataR reads it as a character vector, and writes a character vector without `NA` as a `string-array`. Python reads that from Zarr as an `object` column and no longer as a `str` column; from H5AD, pandas infers `str` again.
-    proposed_solution: Decide whether a character column of a data frame is written as a `nullable-string-array`, as pandas 3 does.
-    to_investigate: True
-    to_fix: False

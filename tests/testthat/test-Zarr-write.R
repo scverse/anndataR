@@ -426,6 +426,31 @@ for (zarr_format in c(2, 3)) {
         )
       })
 
+      test_that("Writing Zarr data frames writes strings as pandas does", {
+        df <- data.frame(Letters = letters[1:5], row.names = LETTERS[1:5])
+        write_zarr_element(
+          df,
+          store,
+          "dataframe_strings",
+          zarr_format = zarr_format
+        )
+
+        # a string column is a nullable string array, also without missing
+        # values
+        attrs <- Rarr::read_zarr_attributes(
+          file.path(store, "dataframe_strings/Letters")
+        )
+        expect_equal(attrs[["encoding-type"]], "nullable-string-array")
+        expect_equal(attrs[["na-value"]], "NaN")
+
+        attrs <- Rarr::read_zarr_attributes(
+          file.path(store, "dataframe_strings/_index")
+        )
+        expect_equal(attrs[["encoding-type"]], "string-array")
+
+        expect_identical(read_zarr_element(store, "dataframe_strings"), df)
+      })
+
       test_that("writing Zarr from SingleCellExperiment works", {
         skip_if_not_installed("SingleCellExperiment")
         store <- tempfile(fileext = ".zarr")

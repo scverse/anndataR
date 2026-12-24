@@ -412,6 +412,30 @@ test_that("Writing H5AD data frames works", {
   expect_identical(as.vector(attrs[["column-order"]]), c("Letters", "Numbers"))
 })
 
+test_that("Writing H5AD data frames writes strings as pandas does", {
+  df <- data.frame(Letters = letters[1:5], row.names = LETTERS[1:5])
+  write_h5ad_element(df, hdf5_file, "dataframe_strings")
+
+  # a string column is a nullable string array, also without missing values
+  hdf5_file$open_and_defer_close()
+  attrs <- rhdf5::h5readAttributes(
+    hdf5_file$handle,
+    "dataframe_strings/Letters",
+    native = FALSE
+  )
+  expect_equal(attrs[["encoding-type"]], "nullable-string-array")
+  expect_equal(attrs[["na-value"]], "NaN")
+
+  attrs <- rhdf5::h5readAttributes(
+    hdf5_file$handle,
+    "dataframe_strings/_index",
+    native = FALSE
+  )
+  expect_equal(attrs[["encoding-type"]], "string-array")
+
+  expect_identical(read_h5ad_element(hdf5_file, "dataframe_strings"), df)
+})
+
 test_that("writing H5AD from SingleCellExperiment works", {
   skip_if_not_installed("SingleCellExperiment")
 
