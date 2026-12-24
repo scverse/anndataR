@@ -344,6 +344,7 @@ for (zarr_format in c(2, 3)) {
           file.path(store, "string_scalar_na")
         )
         expect_equal(attrs[["encoding-type"]], "nullable-string-array")
+        expect_equal(attrs[["na-value"]], "NA")
       })
 
       test_that("Writing Zarr numeric scalars works", {
@@ -424,6 +425,31 @@ for (zarr_format in c(2, 3)) {
           as.character(attrs[["column-order"]]),
           c("Letters", "Numbers")
         )
+      })
+
+      test_that("Writing Zarr data frames writes strings as pandas does", {
+        df <- data.frame(Letters = letters[1:5], row.names = LETTERS[1:5])
+        write_zarr_element(
+          df,
+          store,
+          "dataframe_strings",
+          zarr_format = zarr_format
+        )
+
+        # a string column is a nullable string array, also without missing
+        # values
+        attrs <- Rarr::read_zarr_attributes(
+          file.path(store, "dataframe_strings/Letters")
+        )
+        expect_equal(attrs[["encoding-type"]], "nullable-string-array")
+        expect_equal(attrs[["na-value"]], "NaN")
+
+        attrs <- Rarr::read_zarr_attributes(
+          file.path(store, "dataframe_strings/_index")
+        )
+        expect_equal(attrs[["encoding-type"]], "string-array")
+
+        expect_identical(read_zarr_element(store, "dataframe_strings"), df)
       })
 
       test_that("writing Zarr from SingleCellExperiment works", {
@@ -765,7 +791,7 @@ for (zarr_format in c(2, 3)) {
         read_zarr_encoding(store, key)$type
       }
       expect_equal(encoding("obs/_index"), "string-array")
-      expect_equal(encoding("obs/ct"), "string-array")
+      expect_equal(encoding("obs/ct"), "nullable-string-array")
       expect_equal(encoding("obs/n"), "array")
       expect_equal(encoding("obs/x"), "array")
       expect_equal(encoding("obs/flag"), "array")

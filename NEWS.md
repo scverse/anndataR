@@ -7,6 +7,7 @@
 - Fix `as_AnnData()` failing on a `SingleCellExperiment` with `DelayedArray` assays, such as one created from a backed `AnnData`, with `DelayedArray >= 0.41.1`, which no longer exports `t()` (PR #629).
 - Compare values, shapes and data types in the roundtrip tests where Python **anndata** reads what anndataR wrote: `expect_equal_py()` only compared the Python type. The differences this brings up are recorded in `inst/known_issues.yaml` (PR #633).
 - Fix `write_zarr()` writing integers in the narrowest type that holds the values, e.g. uint8 for `c(200L, 100L)`. Python computes in the type it reads, so adding such an array to itself gave 144 and 200. Integers are now written as int64 and the indices of sparse matrices as int32, as `write_h5ad()` does (PR #634).
+- Write the character columns of data frames (`obs`, `var`, and data frames in `obsm`, `varm` and `uns`) as `nullable-string-array` with `na-value` `"NaN"`, as Python **anndata** does with **pandas** 3. Python **anndata** read a `string-array` column from a Zarr store as an `object` column, and a column with missing values as a `string` column, instead of `str` columns. Character vectors with missing values outside a data frame are written as before. Python **anndata** older than 0.11 can't read this encoding (PR #635).
 
 # anndataR 1.4.0
 
