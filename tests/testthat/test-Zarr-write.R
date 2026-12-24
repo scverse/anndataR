@@ -790,7 +790,7 @@ for (zarr_format in c(2, 3)) {
         read_zarr_encoding(store, key)$type
       }
       expect_equal(encoding("obs/_index"), "string-array")
-      expect_equal(encoding("obs/ct"), "string-array")
+      expect_equal(encoding("obs/ct"), "nullable-string-array")
       expect_equal(encoding("obs/n"), "array")
       expect_equal(encoding("obs/x"), "array")
       expect_equal(encoding("obs/flag"), "array")

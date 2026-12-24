@@ -699,7 +699,7 @@ test_that("write_h5ad() writes length 1 data frame columns and indices as arrays
     read_h5ad_encoding(HDF5File$new(file), key)$type
   }
   expect_equal(encoding("obs/_index"), "string-array")
-  expect_equal(encoding("obs/ct"), "string-array")
+  expect_equal(encoding("obs/ct"), "nullable-string-array")
   expect_equal(encoding("obs/n"), "array")
   expect_equal(encoding("obs/x"), "array")
   expect_equal(encoding("obs/flag"), "array")

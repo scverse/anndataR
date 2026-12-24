@@ -32,14 +32,14 @@ for (fmt in roundtrip_formats(ad)) {
           reticulate::dict(string = list("a", "b", "c")),
           index = c("cell1", "cell2", "cell3")
         )
-        df <- pd$DataFrame(
+        uns_df <- pd$DataFrame(
           reticulate::dict(
             string = list("a", "b", "a"),
             string_missing = list("a", NULL, "c")
           ),
           index = c("row1", "row2", "row3")
         )
-        adata_py <- ad$AnnData(obs = obs, uns = reticulate::dict(df = df))
+        adata_py <- ad$AnnData(obs = obs, uns = reticulate::dict(df = uns_df))
         adata_py[[fmt_config$py_write_method]](file_py)
         adata_py <- ad[[fmt_config$py_read_method]](file_py)
 
