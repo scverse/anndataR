@@ -268,7 +268,8 @@ read_zarr_sparse_array <- function(
     return(read_zarr_sparse_array_base(store, name, version, type))
   }
 
-  t(ZarrArray::ZarrSparseMatrix(store, group = name))
+  # ZarrArray >= 1.2.2 no longer transposes: the seed keeps the on-disk layout
+  ZarrArray::ZarrSparseMatrix(store, group = name)
 }
 
 #' Read Zarr sparse array (base)

@@ -70,7 +70,7 @@ Suggests:
     vctrs,
     withr,
     yaml,
-    ZarrArray (>= 1.1.5)
+    ZarrArray (>= 1.2.2)
 VignetteBuilder: 
     knitr
 biocViews: SingleCell, DataImport, DataRepresentation
