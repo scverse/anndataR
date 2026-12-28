@@ -169,7 +169,7 @@ print(rna_sce)
 ``` r
 
 sessionInfo()
-#> R Under development (unstable) (2026-12-23 r91149)
+#> R Under development (unstable) (2026-12-27 r91164)
 #> Platform: x86_64-pc-linux-gnu
 #> Running under: Ubuntu 26.04.1 LTS
 #> 
@@ -190,7 +190,7 @@ sessionInfo()
 #> [1] stats     graphics  grDevices utils     datasets  methods   base     
 #> 
 #> other attached packages:
-#> [1] reticulate_1.48.0 anndataR_1.5.0    BiocStyle_2.43.1 
+#> [1] reticulate_1.48.0 anndataR_1.5.0    BiocStyle_2.43.3 
 #> 
 #> loaded via a namespace (and not attached):
 #>   [1] DBI_1.4.0                   pbapply_1.7-5              
@@ -207,7 +207,7 @@ sessionInfo()
 #>  [23] ragg_1.6.0                  bit_4.6.0                  
 #>  [25] purrr_1.3.0                 xfun_0.64                  
 #>  [27] cachem_1.1.0                jsonlite_2.1.0             
-#>  [29] blob_1.3.0                  DelayedArray_0.41.1        
+#>  [29] blob_1.3.0                  DelayedArray_0.41.2        
 #>  [31] irlba_2.4.1                 parallel_4.7.0             
 #>  [33] cluster_2.1.8.3             R6_2.6.1                   
 #>  [35] ica_1.0-3                   stringi_1.8.9              
@@ -241,7 +241,7 @@ sessionInfo()
 #>  [91] cowplot_1.2.0               grid_4.7.0                 
 #>  [93] SingleCellExperiment_1.37.1 patchwork_1.3.2            
 #>  [95] cli_3.6.6                   textshaping_1.1.0          
-#>  [97] spam_2.11-4                 S4Arrays_1.15.5            
+#>  [97] spam_2.11-4                 S4Arrays_1.15.6            
 #>  [99] dplyr_1.2.1                 uwot_0.2.5                 
 #> [101] gtable_0.3.6                pls_2.9-0                  
 #> [103] sass_0.5.0                  digest_0.6.39              
@@ -272,7 +272,7 @@ reticulate::py_config()
 reticulate::py_list_packages()
 #>              package     version               requirement
 #> 1            anndata      0.13.5           anndata==0.13.5
-#> 2    annotated-types       0.8.0    annotated-types==0.8.0
+#> 2    annotated-types       0.9.0    annotated-types==0.9.0
 #> 3   array-api-compat      1.16.0  array-api-compat==1.16.0
 #> 4            certifi  2026.11.20       certifi==2026.11.20
 #> 5        cloudpickle       3.1.3        cloudpickle==3.1.3
@@ -308,7 +308,7 @@ reticulate::py_list_packages()
 #> 35       pynndescent       0.8.2        pynndescent==0.8.2
 #> 36         pyparsing       3.3.4          pyparsing==3.3.4
 #> 37   python-dateutil       4.0.0    python-dateutil==4.0.0
-#> 38     python-dotenv       1.2.4      python-dotenv==1.2.4
+#> 38     python-dotenv       1.2.5      python-dotenv==1.2.5
 #> 39            PyYAML       6.0.5             PyYAML==6.0.5
 #> 40            scanpy      1.12.6            scanpy==1.12.6
 #> 41      scikit-learn      1.10.0      scikit-learn==1.10.0

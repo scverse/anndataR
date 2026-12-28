@@ -339,7 +339,7 @@ or
 ``` r
 
 sessionInfo()
-#> R Under development (unstable) (2026-12-23 r91149)
+#> R Under development (unstable) (2026-12-27 r91164)
 #> Platform: x86_64-pc-linux-gnu
 #> Running under: Ubuntu 26.04.1 LTS
 #> 
@@ -367,7 +367,7 @@ sessionInfo()
 #>  [7] S4Vectors_0.53.2            BiocGenerics_0.61.1        
 #>  [9] generics_0.1.4              MatrixGenerics_1.27.0      
 #> [11] matrixStats_1.6.0           anndataR_1.5.0             
-#> [13] BiocStyle_2.43.1           
+#> [13] BiocStyle_2.43.3           
 #> 
 #> loaded via a namespace (and not attached):
 #>  [1] sass_0.5.0          SparseArray_1.15.0  lattice_0.23-1     
@@ -379,8 +379,8 @@ sessionInfo()
 #> [19] textshaping_1.1.0   jquerylib_0.1.4     abind_1.4-8        
 #> [22] cli_3.6.6           crayon_1.5.3        rlang_1.3.0        
 #> [25] XVector_0.55.0      R.methodsS3_1.8.2   withr_3.0.3        
-#> [28] cachem_1.1.0        DelayedArray_0.41.1 yaml_2.3.12        
-#> [31] otel_0.3.0          S4Arrays_1.15.5     tools_4.7.0        
+#> [28] cachem_1.1.0        DelayedArray_0.41.2 yaml_2.3.12        
+#> [31] otel_0.3.0          S4Arrays_1.15.6     tools_4.7.0        
 #> [34] Rhdf5lib_2.3.0      grumpy_1.0.0        curl_8.3.0         
 #> [37] reticulate_1.48.0   vctrs_0.7.4         R6_2.6.1           
 #> [40] png_0.1-9           lifecycle_1.0.5     rhdf5_2.59.6       

@@ -216,7 +216,7 @@ Decide whether a character column of a data frame is written as a
 sessionInfo()
 ```
 
-    ## R Under development (unstable) (2026-12-23 r91149)
+    ## R Under development (unstable) (2026-12-27 r91164)
     ## Platform: x86_64-pc-linux-gnu
     ## Running under: Ubuntu 26.04.1 LTS
     ## 
@@ -238,7 +238,7 @@ sessionInfo()
     ## 
     ## other attached packages:
     ## [1] tidyr_1.3.2      dplyr_1.2.1      purrr_1.3.0      stringr_1.6.0   
-    ## [5] rprojroot_2.1.2  knitr_1.53       tibble_3.3.1     BiocStyle_2.43.1
+    ## [5] rprojroot_2.1.2  knitr_1.53       tibble_3.3.1     BiocStyle_2.43.3
     ## 
     ## loaded via a namespace (and not attached):
     ##  [1] vctrs_0.7.4         cli_3.6.6           rlang_1.3.0        

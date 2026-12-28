@@ -50,6 +50,10 @@
   written as int64 and the indices of sparse matrices as int32, as
   [`write_h5ad()`](https://anndataR.scverse.org/reference/write_h5ad.md)
   does (PR [\#634](https://github.com/scverse/anndataR/issues/634)).
+- Require `ZarrArray >= 1.3.3` for backed Zarr reads: its
+  `ZarrSparseMatrix()` no longer transposes sparse matrices, so anndataR
+  no longer transposes them back (PR
+  [\#636](https://github.com/scverse/anndataR/issues/636)).
 
 ## anndataR 1.4.0
 

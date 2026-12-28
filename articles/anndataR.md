@@ -599,7 +599,7 @@ citation("anndataR")
 ``` r
 
 sessionInfo()
-#> R Under development (unstable) (2026-12-23 r91149)
+#> R Under development (unstable) (2026-12-27 r91164)
 #> Platform: x86_64-pc-linux-gnu
 #> Running under: Ubuntu 26.04.1 LTS
 #> 
@@ -628,7 +628,7 @@ sessionInfo()
 #>  [9] BiocGenerics_0.61.1         generics_0.1.4             
 #> [11] MatrixGenerics_1.27.0       matrixStats_1.6.0          
 #> [13] SeuratObject_5.4.0          sp_2.2-4                   
-#> [15] BiocStyle_2.43.1           
+#> [15] BiocStyle_2.43.3           
 #> 
 #> loaded via a namespace (and not attached):
 #>   [1] pbapply_1.7-5       httr2_1.3.0         gridExtra_2.3.1    
@@ -640,7 +640,7 @@ sessionInfo()
 #>  [19] fastmap_1.2.0       XVector_0.55.0      paws.common_0.9.0  
 #>  [22] rmarkdown_2.33      ragg_1.6.0          purrr_1.3.0        
 #>  [25] xfun_0.64           cachem_1.1.0        grumpy_1.0.0       
-#>  [28] jsonlite_2.1.0      rhdf5filters_1.27.0 DelayedArray_0.41.1
+#>  [28] jsonlite_2.1.0      rhdf5filters_1.27.0 DelayedArray_0.41.2
 #>  [31] Rhdf5lib_2.3.0      irlba_2.4.1         parallel_4.7.0     
 #>  [34] cluster_2.1.8.3     R6_2.6.1            ica_1.0-3          
 #>  [37] stringi_1.8.9       bslib_0.12.0        RColorBrewer_1.1-3 
@@ -660,7 +660,7 @@ sessionInfo()
 #>  [79] RANN_2.6.3          fs_2.1.0            dotCall64_1.2      
 #>  [82] cowplot_1.2.0       rhdf5_2.59.6        grid_4.7.0         
 #>  [85] patchwork_1.3.2     cli_3.6.6           textshaping_1.1.0  
-#>  [88] spam_2.11-4         S4Arrays_1.15.5     dplyr_1.2.1        
+#>  [88] spam_2.11-4         S4Arrays_1.15.6     dplyr_1.2.1        
 #>  [91] uwot_0.2.5          gtable_0.3.6        pls_2.9-0          
 #>  [94] R.methodsS3_1.8.2   sass_0.5.0          digest_0.6.39      
 #>  [97] progressr_1.2.0     SparseArray_1.15.0  ggrepel_0.9.8      

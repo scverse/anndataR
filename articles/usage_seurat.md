@@ -238,7 +238,7 @@ or
 ``` r
 
 sessionInfo()
-#> R Under development (unstable) (2026-12-23 r91149)
+#> R Under development (unstable) (2026-12-27 r91164)
 #> Platform: x86_64-pc-linux-gnu
 #> Running under: Ubuntu 26.04.1 LTS
 #> 
@@ -260,7 +260,7 @@ sessionInfo()
 #> 
 #> other attached packages:
 #> [1] Seurat_6.0.1       SeuratObject_5.4.0 sp_2.2-4           anndataR_1.5.0    
-#> [5] BiocStyle_2.43.1  
+#> [5] BiocStyle_2.43.3  
 #> 
 #> loaded via a namespace (and not attached):
 #>   [1] pbapply_1.7-5       httr2_1.3.0         gridExtra_2.3.1    
@@ -293,7 +293,7 @@ sessionInfo()
 #>  [82] fs_2.1.0            dotCall64_1.2       cowplot_1.2.0      
 #>  [85] rhdf5_2.59.6        grid_4.7.0          patchwork_1.3.2    
 #>  [88] cli_3.6.6           textshaping_1.1.0   spam_2.11-4        
-#>  [91] S4Arrays_1.15.5     dplyr_1.2.1         uwot_0.2.5         
+#>  [91] S4Arrays_1.15.6     dplyr_1.2.1         uwot_0.2.5         
 #>  [94] gtable_0.3.6        pls_2.9-0           R.methodsS3_1.8.2  
 #>  [97] sass_0.5.0          digest_0.6.39       progressr_1.2.0    
 #> [100] BiocGenerics_0.61.1 ggrepel_0.9.8       farver_2.1.2       
