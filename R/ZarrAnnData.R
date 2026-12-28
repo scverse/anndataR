@@ -392,7 +392,7 @@ ZarrAnnData <- R6::R6Class(
             "Reading a backed ZarrAnnData",
             c("ZarrArray", "DelayedArray"),
             where = "Bioc",
-            version = c("1.1.5", NA)
+            version = c("1.3.3", NA)
           )
         }
 
