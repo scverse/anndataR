@@ -7,6 +7,7 @@
 - Fix `as_AnnData()` failing on a `SingleCellExperiment` with `DelayedArray` assays, such as one created from a backed `AnnData`, with `DelayedArray >= 0.41.1`, which no longer exports `t()` (PR #629).
 - Compare values, shapes and data types in the roundtrip tests where Python **anndata** reads what anndataR wrote: `expect_equal_py()` only compared the Python type. The differences this brings up are recorded in `inst/known_issues.yaml` (PR #633).
 - Fix `write_zarr()` writing integers in the narrowest type that holds the values, e.g. uint8 for `c(200L, 100L)`. Python computes in the type it reads, so adding such an array to itself gave 144 and 200. Integers are now written as int64 and the indices of sparse matrices as int32, as `write_h5ad()` does (PR #634).
+- Require `ZarrArray >= 1.3.3` for backed Zarr reads: its `ZarrSparseMatrix()` no longer transposes sparse matrices, so anndataR no longer transposes them back (PR #636).
 
 # anndataR 1.4.0
 
