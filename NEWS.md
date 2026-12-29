@@ -1,4 +1,4 @@
-# anndataR 1.5.0
+# anndataR 1.5.1
 
 - Add `"zstd"` as a `compression` option in `write_h5ad()`, and require `rhdf5 >= 2.59.1`. Python **anndata** can only read zstd-compressed H5AD files after `import hdf5plugin` (PR #604).
 - Require `Rarr >= 2.3.17` and stop passing its deprecated `order` argument, whose warning made every Zarr write noisy. Writing an empty integer array no longer warns either. Rarr now writes Zarr v2 arrays in column-major (`"F"`) order and Zarr v3 arrays in row-major (`"C"`) order; Python **anndata** reads both (PR #625, PR #615, Huber-group-EMBL/Rarr#352).
