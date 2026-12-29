@@ -26,12 +26,27 @@ jobs:
           sudo apt-get update
           sudo apt-get -y install hdf5-tools libsz2 libaec-dev
 
+      ## A `RELEASE_x_y` branch belongs to one Bioconductor version, so measure
+      ## coverage against that version, as R-CMD-check-bioc does.
+      - name: Resolve the Bioconductor version
+        id: bioc-version
+        shell: bash
+        run: |
+          ref="${{ github.base_ref || github.ref_name }}"
+          case "$ref" in
+            RELEASE_*) version="${ref#RELEASE_}"; version="${version//_/.}" ;;
+            *)         version="devel" ;;
+          esac
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
       - name: Setup R and Bioconductor
         uses: grimbough/bioc-actions/setup-bioc@v1
         with:
-          bioc-version: devel
+          bioc-version: ${{ steps.bioc-version.outputs.version }}
 
+      ## The R-universe has the devel versions, so don't use it for a release
       - name: Add the Bioconductor R-universe
+        if: steps.bioc-version.outputs.version == 'devel'
         uses: ./.github/actions/add-bioc-r-universe
 
       - name: Install R dependencies
