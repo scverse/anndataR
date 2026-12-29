@@ -1,3 +1,10 @@
+# anndataR 1.4.1
+
+- Fix backed sparse matrices in Zarr stores being read transposed with ZarrArray 1.2.2, whose `ZarrSparseMatrix()` no longer transposes them; anndataR no longer transposes them back and requires `ZarrArray >= 1.2.2` for backed Zarr reads (PR #636).
+- Fix `r_to_py()` and `as_ReticulateAnnData()` dropping the columns of `obs` and `var` when the object has an `X` (PR #638, issue #628).
+- Fix `write_zarr()` deleting data outside the store, such as the other tables in a SpatialData store, when a key in `uns`, a column name or a `write_elem()` name has a `..` segment. Such names now raise an error, as in Python **anndata**: `.` and `..` segments for Zarr, and `.` segments for H5AD, which made the element unreadable (PR #627).
+- Fix the tests of nullable string arrays with reticulate >= 1.48.0 (PR #629).
+
 # anndataR 1.3.6
 
 - Add `read_elem()` and `write_elem()` for reading and writing single elements of H5AD files and Zarr stores (PR #582, issue #566).

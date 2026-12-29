@@ -93,3 +93,21 @@ r_to_py.AbstractAnnData <- function(x, convert = TRUE) {
     ret_adata$py_anndata()
   }
 }
+
+#' Convert `obs` or `var` to a pandas DataFrame
+#'
+#' @param df An `obs` or `var` data frame, or `NULL` for one without columns
+#' @param names The `obs_names` or `var_names` to use as the index
+#'
+#' @return A pandas DataFrame
+#' @noRd
+obsvar_to_py <- function(df, names) {
+  py_names <- reticulate::r_to_py(names)
+  if (is.null(df)) {
+    pandas <- reticulate::import("pandas", convert = FALSE)
+    return(pandas$DataFrame(index = py_names))
+  }
+  py_df <- reticulate::r_to_py(df)
+  py_df$index <- py_names
+  py_df
+}

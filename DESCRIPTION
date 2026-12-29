@@ -1,6 +1,6 @@
 Package: anndataR
 Title: AnnData Interoperability in R
-Version: 1.4.0
+Version: 1.4.1
 Authors@R: c(
     person("Robrecht", "Cannoodt", , "rcannood@gmail.com", role = c("aut", "cre"),
            comment = c(ORCID = "0000-0003-3641-729X", github = "rcannood")),
@@ -70,7 +70,7 @@ Suggests:
     vctrs,
     withr,
     yaml,
-    ZarrArray (>= 1.1.5)
+    ZarrArray (>= 1.2.2)
 VignetteBuilder: 
     knitr
 biocViews: SingleCell, DataImport, DataRepresentation

@@ -335,22 +335,25 @@ ReticulateAnnData <- R6::R6Class(
           n_obs <- nrow(X)
           n_vars <- ncol(X)
 
-          # Get row and column names, or create defaults
-          obs_names <- if (!is.null(rownames(X))) {
+          # Take the names from obs/var, then from X, or create defaults
+          obs_names <- if (has_row_names(obs)) {
+            rownames(obs)
+          } else if (!is.null(rownames(X))) {
             rownames(X)
           } else {
             paste0("cell", seq_len(n_obs))
           }
-          var_names <- if (!is.null(colnames(X))) {
+          var_names <- if (has_row_names(var)) {
+            rownames(var)
+          } else if (!is.null(colnames(X))) {
             colnames(X)
           } else {
             paste0("gene", seq_len(n_vars))
           }
 
-          # Create DataFrames
-          pandas <- reticulate::import("pandas", convert = FALSE)
-          py_obs <- pandas$DataFrame(index = reticulate::r_to_py(obs_names))
-          py_var <- pandas$DataFrame(index = reticulate::r_to_py(var_names))
+          # Create DataFrames, keeping the columns of obs/var if given
+          py_obs <- obsvar_to_py(obs, obs_names)
+          py_var <- obsvar_to_py(var, var_names)
 
           private$.py_anndata <- anndata$AnnData(
             X = py_x,

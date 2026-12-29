@@ -77,7 +77,11 @@ convert_nullable_boolean_array <- function(nullable_array) {
 convert_nullable_string_array <- function(nullable_array) {
   converted <- reticulate::py_to_r(nullable_array)
   if (!inherits(converted, "python.builtin.object")) {
-    return(unlist(converted))
+    # `converted` is a 1-d array, so it has a `dim` attribute that the vector
+    # read by anndataR doesn't have. reticulate < 1.48.0 returns it as a list,
+    # reticulate >= 1.48.0 as a character vector. unlist() flattens the list
+    # and as.character() removes the `dim`.
+    return(as.character(unlist(converted)))
   }
 
   # pandas StringArray has no `_mask`/`_data`
