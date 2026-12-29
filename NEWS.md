@@ -8,6 +8,8 @@
 - Compare values, shapes and data types in the roundtrip tests where Python **anndata** reads what anndataR wrote: `expect_equal_py()` only compared the Python type. The differences this brings up are recorded in `inst/known_issues.yaml` (PR #633).
 - Fix `write_zarr()` writing integers in the narrowest type that holds the values, e.g. uint8 for `c(200L, 100L)`. Python computes in the type it reads, so adding such an array to itself gave 144 and 200. Integers are now written as int64 and the indices of sparse matrices as int32, as `write_h5ad()` does (PR #634).
 - Require `ZarrArray >= 1.3.3` for backed Zarr reads: its `ZarrSparseMatrix()` no longer transposes sparse matrices, so anndataR no longer transposes them back (PR #636).
+- Fix `r_to_py()` and `as_ReticulateAnnData()` dropping the columns of `obs` and `var` when the object has an `X` (PR #638, issue #628).
+- `ReticulateAnnData$new()` numbers missing `obs_names` and `var_names` `"1"`, `"2"`, ... as `AnnData()` does, instead of `"cell1"`/`"gene1"` with `X` and `"obs1"`/`"var1"` without, and no longer replaces given names such as `"1"`, `"2"` when there is no `X` (PR #638).
 
 # anndataR 1.4.0
 
