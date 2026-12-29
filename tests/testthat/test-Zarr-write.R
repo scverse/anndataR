@@ -940,3 +940,68 @@ test_that("zarr_write_compressed() passes on warnings from Rarr", {
     "warning from Rarr"
   )
 })
+
+for (zarr_format in c(2, 3)) {
+  test_that(
+    paste0(
+      "integers are written in the types write_h5ad() uses (v",
+      zarr_format,
+      ")"
+    ),
+    {
+      store <- withr::local_tempfile(fileext = ".zarr")
+      counts <- matrix(c(0L, 300L, 2L, 0L, 0L, 70000L), nrow = 3)
+      adata <- AnnData(
+        X = counts,
+        obs = data.frame(
+          integer = c(200L, 100L, 3L),
+          nullable_integer = c(1L, NA, 3L),
+          factor = factor(c("a", "b", NA)),
+          row.names = c("c1", "c2", "c3")
+        ),
+        var = data.frame(row.names = c("g1", "g2")),
+        layers = list(sparse = Matrix::Matrix(counts * 1.0, sparse = TRUE)),
+        uns = list(integer_vector = c(200L, 100L), integer_scalar = 5L)
+      )
+      write_zarr(adata, store, zarr_format = zarr_format)
+
+      data_type <- function(key) {
+        overview <- Rarr::zarr_overview(
+          file.path(store, key),
+          as_data_frame = TRUE
+        )
+        overview$data_type
+      }
+
+      # not the narrowest type that holds the values: Python computes in the
+      # type it reads, so 200 + 200 in an uint8 array is 144
+      for (key in c(
+        "X",
+        "obs/integer",
+        "obs/nullable_integer/values",
+        "obs/factor/codes",
+        "uns/integer_vector",
+        "uns/integer_scalar"
+      )) {
+        expect_identical(data_type(!!key), "int64")
+      }
+      for (key in c("layers/sparse/indices", "layers/sparse/indptr")) {
+        expect_identical(data_type(!!key), "int32")
+      }
+
+      from_zarr <- read_zarr(store)
+      expect_identical(unname(from_zarr$X), counts)
+      expect_identical(from_zarr$obs$integer, adata$obs$integer)
+      expect_identical(
+        from_zarr$obs$nullable_integer,
+        adata$obs$nullable_integer
+      )
+      expect_identical(from_zarr$obs$factor, adata$obs$factor)
+      expect_identical(
+        as.vector(from_zarr$uns$integer_vector),
+        adata$uns$integer_vector
+      )
+      expect_identical(from_zarr$uns$integer_scalar, 5L)
+    }
+  )
+}
