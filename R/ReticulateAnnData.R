@@ -327,80 +327,27 @@ ReticulateAnnData <- R6::R6Class(
         # Create new Python AnnData object
         anndata <- reticulate::import("anndata", convert = FALSE)
 
-        if (!is.null(X)) {
-          # Convert X to Python and create AnnData with proper obs/var names
-          py_x <- r_to_py(X)
-
-          # Create obs and var DataFrames with proper row names
-          n_obs <- nrow(X)
-          n_vars <- ncol(X)
-
-          # Take the names from obs/var, then from X, or create defaults
-          obs_names <- if (has_row_names(obs)) {
-            rownames(obs)
-          } else if (!is.null(rownames(X))) {
-            rownames(X)
-          } else {
-            paste0("cell", seq_len(n_obs))
-          }
-          var_names <- if (has_row_names(var)) {
-            rownames(var)
-          } else if (!is.null(colnames(X))) {
-            colnames(X)
-          } else {
-            paste0("gene", seq_len(n_vars))
-          }
-
-          # Create DataFrames, keeping the columns of obs/var if given
-          py_obs <- obsvar_to_py(obs, obs_names)
-          py_var <- obsvar_to_py(var, var_names)
-
-          private$.py_anndata <- anndata$AnnData(
-            X = py_x,
-            obs = py_obs,
-            var = py_var
-          )
+        # Take the names from obs/var, then from X, or number them as AnnData()
+        # does
+        shape <- get_shape(obs, var, X, shape)
+        obs_names <- if (has_row_names(obs)) {
+          rownames(obs)
         } else {
-          shape <- get_shape(obs, var, X, shape)
-          obs <- get_initial_obs(obs, X, shape)
-          var <- get_initial_var(var, X, shape)
-
-          # Create empty AnnData with specified obs and var
-          pandas <- reticulate::import("pandas", convert = FALSE)
-
-          # For Python AnnData, we need proper index names
-          py_obs <- r_to_py(obs)
-          py_var <- r_to_py(var)
-
-          # Set proper index names if they don't exist or are auto-generated
-          if (
-            is.null(rownames(obs)) ||
-              !any(nzchar(rownames(obs))) ||
-              all(rownames(obs) == as.character(seq_len(nrow(obs))))
-          ) {
-            py_obs$index <- reticulate::r_to_py(paste0(
-              "obs",
-              seq_len(nrow(obs))
-            ))
-          }
-          if (
-            is.null(rownames(var)) ||
-              !any(nzchar(rownames(var))) ||
-              all(rownames(var) == as.character(seq_len(nrow(var))))
-          ) {
-            py_var$index <- reticulate::r_to_py(paste0(
-              "var",
-              seq_len(nrow(var))
-            ))
-          }
-
-          private$.py_anndata <- anndata$AnnData(
-            obs = py_obs,
-            var = py_var
-          )
+          rownames(X) %||% as.character(seq_len(shape[[1]]))
+        }
+        var_names <- if (has_row_names(var)) {
+          rownames(var)
+        } else {
+          colnames(X) %||% as.character(seq_len(shape[[2]]))
         }
 
-        # Set other slots if provided (but not obs/var since they're already set)
+        private$.py_anndata <- anndata$AnnData(
+          X = if (!is.null(X)) r_to_py(X),
+          obs = obsvar_to_py(obs, obs_names),
+          var = obsvar_to_py(var, var_names)
+        )
+
+        # Set the other slots (obs and var are already set)
         if (!is.null(layers)) {
           self$layers <- layers
         }
