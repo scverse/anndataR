@@ -53,6 +53,8 @@ if (requireNamespace("reticulate", quietly = TRUE) &&
   ad$as_ReticulateAnnData()
 }
 #> ReticulateAnnData object with n_obs × n_vars = 3 × 5
+#>     obs: 'cell'
+#>     var: 'gene'
 #>     layers: 'A', 'B'
 # }
 ```

@@ -54,6 +54,19 @@
   `ZarrSparseMatrix()` no longer transposes sparse matrices, so anndataR
   no longer transposes them back (PR
   [\#636](https://github.com/scverse/anndataR/issues/636)).
+- Fix
+  [`r_to_py()`](https://rstudio.github.io/reticulate/reference/r-py-conversion.html)
+  and
+  [`as_ReticulateAnnData()`](https://anndataR.scverse.org/reference/as_ReticulateAnnData.md)
+  dropping the columns of `obs` and `var` when the object has an `X` (PR
+  [\#638](https://github.com/scverse/anndataR/issues/638), issue
+  [\#628](https://github.com/scverse/anndataR/issues/628)).
+- `ReticulateAnnData$new()` numbers missing `obs_names` and `var_names`
+  `"1"`, `"2"`, … as
+  [`AnnData()`](https://anndataR.scverse.org/reference/AnnData.md) does,
+  instead of `"cell1"`/`"gene1"` with `X` and `"obs1"`/`"var1"` without,
+  and no longer replaces given names such as `"1"`, `"2"` when there is
+  no `X` (PR [\#638](https://github.com/scverse/anndataR/issues/638)).
 
 ## anndataR 1.4.0
 
