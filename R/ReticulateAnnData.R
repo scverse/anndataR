@@ -352,17 +352,8 @@ ReticulateAnnData <- R6::R6Class(
           }
 
           # Create DataFrames, keeping the columns of obs/var if given
-          pandas <- reticulate::import("pandas", convert = FALSE)
-          to_py_obsvar <- function(df, names) {
-            if (is.null(df)) {
-              return(pandas$DataFrame(index = reticulate::r_to_py(names)))
-            }
-            py_df <- r_to_py(df)
-            py_df$index <- reticulate::r_to_py(names)
-            py_df
-          }
-          py_obs <- to_py_obsvar(obs, obs_names)
-          py_var <- to_py_obsvar(var, var_names)
+          py_obs <- obsvar_to_py(obs, obs_names)
+          py_var <- obsvar_to_py(var, var_names)
 
           private$.py_anndata <- anndata$AnnData(
             X = py_x,
