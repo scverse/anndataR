@@ -58,6 +58,30 @@ test_that("obs and var are kept when converting with X (#628)", {
   }
 })
 
+test_that("ReticulateAnnData keeps numeric-looking names without X", {
+  skip_if_no_anndata_py()
+
+  adata <- ReticulateAnnData$new(
+    obs = data.frame(row.names = c("1", "2"), cell_type = c("A", "B")),
+    var = data.frame(row.names = c("1", "2", "3"))
+  )
+
+  expect_identical(adata$obs_names, c("1", "2"))
+  expect_identical(adata$var_names, c("1", "2", "3"))
+})
+
+test_that("ReticulateAnnData numbers missing names as AnnData() does", {
+  skip_if_no_anndata_py()
+
+  for (args in list(list(X = matrix(1:6, nrow = 2)), list(shape = c(2, 3)))) {
+    adata <- do.call(ReticulateAnnData$new, args)
+    expected <- do.call(AnnData, args)
+
+    expect_identical(adata$obs_names, expected$obs_names)
+    expect_identical(adata$var_names, expected$var_names)
+  }
+})
+
 test_that("ReticulateAnnData wrapping Python object works", {
   skip_if_no_anndata_py()
 
