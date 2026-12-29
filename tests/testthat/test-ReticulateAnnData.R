@@ -38,6 +38,26 @@ test_that("ReticulateAnnData creation works", {
   expect_equal(dim(adata2$X), c(4, 5))
 })
 
+test_that("obs and var are kept when converting with X (#628)", {
+  skip_if_no_anndata_py()
+
+  for (X in list(matrix(1:6, nrow = 2), NULL)) {
+    adata <- AnnData(
+      X = X,
+      obs = data.frame(row.names = c("c1", "c2"), cell_type = c("A", "B")),
+      var = data.frame(row.names = c("g1", "g2", "g3"), n_cells = 1:3)
+    )
+
+    ret_adata <- adata$as_ReticulateAnnData()
+    label <- if (is.null(X)) "without X" else "with X"
+
+    expect_identical(ret_adata$obs_names, c("c1", "c2"), label = label)
+    expect_identical(ret_adata$var_names, c("g1", "g2", "g3"), label = label)
+    expect_identical(ret_adata$obs$cell_type, c("A", "B"), label = label)
+    expect_identical(ret_adata$var$n_cells, 1:3, label = label)
+  }
+})
+
 test_that("ReticulateAnnData wrapping Python object works", {
   skip_if_no_anndata_py()
 
