@@ -87,7 +87,7 @@ This diagram shows the main `R6` classes provided by the package:
 
 ``` r
 sessionInfo()
-R Under development (unstable) (2026-12-27 r91164)
+R Under development (unstable) (2026-12-28 r91183)
 Platform: x86_64-pc-linux-gnu
 Running under: Ubuntu 26.04.1 LTS
 

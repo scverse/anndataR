@@ -1,6 +1,6 @@
 # Changelog
 
-## anndataR 1.5.0
+## anndataR 1.5.1
 
 - Add `"zstd"` as a `compression` option in
   [`write_h5ad()`](https://anndataR.scverse.org/reference/write_h5ad.md),

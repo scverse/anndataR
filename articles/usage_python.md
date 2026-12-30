@@ -169,7 +169,7 @@ print(rna_sce)
 ``` r
 
 sessionInfo()
-#> R Under development (unstable) (2026-12-27 r91164)
+#> R Under development (unstable) (2026-12-28 r91183)
 #> Platform: x86_64-pc-linux-gnu
 #> Running under: Ubuntu 26.04.1 LTS
 #> 
@@ -190,7 +190,7 @@ sessionInfo()
 #> [1] stats     graphics  grDevices utils     datasets  methods   base     
 #> 
 #> other attached packages:
-#> [1] reticulate_1.48.0 anndataR_1.5.0    BiocStyle_2.43.3 
+#> [1] reticulate_1.48.0 anndataR_1.5.1    BiocStyle_2.43.3 
 #> 
 #> loaded via a namespace (and not attached):
 #>   [1] DBI_1.4.0                   pbapply_1.7-5              

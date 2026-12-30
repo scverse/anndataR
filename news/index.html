@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">anndataR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">1.5.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">1.5.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -44,7 +44,7 @@
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="1.5.0" id="anndatar-150">anndataR 1.5.0<a class="anchor" aria-label="anchor" href="#anndatar-150"></a></h2>
+<h2 class="pkg-version" data-toc-text="1.5.1" id="anndatar-151">anndataR 1.5.1<a class="anchor" aria-label="anchor" href="#anndatar-151"></a></h2>
 <ul><li>Add <code>"zstd"</code> as a <code>compression</code> option in <code><a href="../reference/write_h5ad.html">write_h5ad()</a></code>, and require <code>rhdf5 &gt;= 2.59.1</code>. Python <strong>anndata</strong> can only read zstd-compressed H5AD files after <code>import hdf5plugin</code> (PR <a href="https://github.com/scverse/anndataR/issues/604" class="external-link">#604</a>).</li>
 <li>Require <code>Rarr &gt;= 2.3.17</code> and stop passing its deprecated <code>order</code> argument, whose warning made every Zarr write noisy. Writing an empty integer array no longer warns either. Rarr now writes Zarr v2 arrays in column-major (<code>"F"</code>) order and Zarr v3 arrays in row-major (<code>"C"</code>) order; Python <strong>anndata</strong> reads both (PR <a href="https://github.com/scverse/anndataR/issues/625" class="external-link">#625</a>, PR <a href="https://github.com/scverse/anndataR/issues/615" class="external-link">#615</a>, Huber-group-EMBL/Rarr#352).</li>
 <li>Fix <code><a href="../reference/write_zarr.html">write_zarr()</a></code> deleting data outside the store, such as the other tables in a SpatialData store, when a key in <code>uns</code>, a column name or a <code><a href="../reference/write_elem.html">write_elem()</a></code> name has a <code>..</code> segment. Such names now raise an error, as in Python <strong>anndata</strong>: <code>.</code> and <code>..</code> segments for Zarr, and <code>.</code> segments for H5AD, which made the element unreadable (PR <a href="https://github.com/scverse/anndataR/issues/627" class="external-link">#627</a>).</li>

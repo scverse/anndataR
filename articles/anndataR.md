@@ -599,7 +599,7 @@ citation("anndataR")
 ``` r
 
 sessionInfo()
-#> R Under development (unstable) (2026-12-27 r91164)
+#> R Under development (unstable) (2026-12-28 r91183)
 #> Platform: x86_64-pc-linux-gnu
 #> Running under: Ubuntu 26.04.1 LTS
 #> 
@@ -621,7 +621,7 @@ sessionInfo()
 #> [8] base     
 #> 
 #> other attached packages:
-#>  [1] anndataR_1.5.0              SingleCellExperiment_1.37.1
+#>  [1] anndataR_1.5.1              SingleCellExperiment_1.37.1
 #>  [3] SummarizedExperiment_1.45.1 Biobase_2.75.1             
 #>  [5] GenomicRanges_1.67.0        Seqinfo_1.5.0              
 #>  [7] IRanges_2.49.0              S4Vectors_0.53.2           

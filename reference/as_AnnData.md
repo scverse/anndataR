@@ -331,10 +331,10 @@ obj <- FindNeighbors(obj)
 #> Computing nearest neighbor graph
 #> Computing SNN
 obj <- RunUMAP(obj, dims = 1:10)
-#> 04:24:51 UMAP embedding parameters a = 0.9922 b = 1.112
-#> 04:24:51 Read 200 rows and found 10 numeric columns
-#> 04:24:51 Using Annoy for neighbor search, n_neighbors = 30
-#> 04:24:51 Building Annoy index with metric = cosine, n_trees = 50
+#> 11:42:37 UMAP embedding parameters a = 0.9922 b = 1.112
+#> 11:42:37 Read 200 rows and found 10 numeric columns
+#> 11:42:37 Using Annoy for neighbor search, n_neighbors = 30
+#> 11:42:37 Building Annoy index with metric = cosine, n_trees = 50
 #> 0%   10   20   30   40   50   60   70   80   90   100%
 #> [----|----|----|----|----|----|----|----|----|----|
 #> *
@@ -388,15 +388,15 @@ obj <- RunUMAP(obj, dims = 1:10)
 #> *
 #> *
 #> |
-#> 04:24:51 Writing NN index file to temp file /tmp/RtmpPCpiPT/file1b857b91609c
-#> 04:24:51 Searching Annoy index using 1 thread, search_k = 3000
-#> 04:24:51 Annoy recall = 100%
-#> 04:24:52 Commencing smooth kNN distance calibration using 1 thread
+#> 11:42:37 Writing NN index file to temp file /tmp/RtmpijWyGA/file1b735679e6e4
+#> 11:42:37 Searching Annoy index using 1 thread, search_k = 3000
+#> 11:42:38 Annoy recall = 100%
+#> 11:42:38 Commencing smooth kNN distance calibration using 1 thread
 #>  with target n_neighbors = 30
-#> 04:24:53 Initializing from normalized Laplacian + noise (using RSpectra)
-#> 04:24:53 Commencing optimization for 500 epochs, with 6146 positive edges
-#> 04:24:53 Using rng type: pcg
-#> 04:24:54 Optimization finished
+#> 11:42:39 Initializing from normalized Laplacian + noise (using RSpectra)
+#> 11:42:39 Commencing optimization for 500 epochs, with 6146 positive edges
+#> 11:42:39 Using rng type: pcg
+#> 11:42:40 Optimization finished
 
 as_AnnData(obj)
 #> Warning: Row names of `Loadings(seurat_obj, "pca")` do not match the expected var names

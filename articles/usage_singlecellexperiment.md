@@ -339,7 +339,7 @@ or
 ``` r
 
 sessionInfo()
-#> R Under development (unstable) (2026-12-27 r91164)
+#> R Under development (unstable) (2026-12-28 r91183)
 #> Platform: x86_64-pc-linux-gnu
 #> Running under: Ubuntu 26.04.1 LTS
 #> 
@@ -366,7 +366,7 @@ sessionInfo()
 #>  [5] Seqinfo_1.5.0               IRanges_2.49.0             
 #>  [7] S4Vectors_0.53.2            BiocGenerics_0.61.1        
 #>  [9] generics_0.1.4              MatrixGenerics_1.27.0      
-#> [11] matrixStats_1.6.0           anndataR_1.5.0             
+#> [11] matrixStats_1.6.0           anndataR_1.5.1             
 #> [13] BiocStyle_2.43.3           
 #> 
 #> loaded via a namespace (and not attached):
