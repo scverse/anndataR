@@ -49,6 +49,9 @@ write_zarr_element <- function(
   # column would otherwise remove directories outside the store.
   check_element_path(name, "zarr")
 
+  # Materialize on write
+  value <- materialize_matrix(value)
+
   # Sparse matrices
   write_fun <-
     if (is.null(value)) {

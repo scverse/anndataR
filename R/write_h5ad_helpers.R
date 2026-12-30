@@ -40,13 +40,7 @@ write_h5ad_element <- function(
   check_element_path(name, "h5ad")
 
   # Materialize on write
-  if (inherits(value, "DelayedArray")) {
-    value <- if (DelayedArray::is_sparse(value)) {
-      as(value, "CsparseMatrix")
-    } else {
-      as.matrix(value)
-    }
-  }
+  value <- materialize_matrix(value)
 
   # Sparse matrices
   write_fun <-
