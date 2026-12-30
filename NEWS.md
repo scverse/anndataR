@@ -1,4 +1,4 @@
-# anndataR 1.5.0
+# anndataR 1.5.1
 
 - Add `"zstd"` as a `compression` option in `write_h5ad()`, and require `rhdf5 >= 2.59.1`. Python **anndata** can only read zstd-compressed H5AD files after `import hdf5plugin` (PR #604).
 - Require `Rarr >= 2.3.17` and stop passing its deprecated `order` argument, whose warning made every Zarr write noisy. Writing an empty integer array no longer warns either. Rarr now writes Zarr v2 arrays in column-major (`"F"`) order and Zarr v3 arrays in row-major (`"C"`) order; Python **anndata** reads both (PR #625, PR #615, Huber-group-EMBL/Rarr#352).
@@ -7,6 +7,9 @@
 - Fix `as_AnnData()` failing on a `SingleCellExperiment` with `DelayedArray` assays, such as one created from a backed `AnnData`, with `DelayedArray >= 0.41.1`, which no longer exports `t()` (PR #629).
 - Compare values, shapes and data types in the roundtrip tests where Python **anndata** reads what anndataR wrote: `expect_equal_py()` only compared the Python type. The differences this brings up are recorded in `inst/known_issues.yaml` (PR #633).
 - Fix `write_zarr()` writing integers in the narrowest type that holds the values, e.g. uint8 for `c(200L, 100L)`. Python computes in the type it reads, so adding such an array to itself gave 144 and 200. Integers are now written as int64 and the indices of sparse matrices as int32, as `write_h5ad()` does (PR #634).
+- Require `ZarrArray >= 1.3.3` for backed Zarr reads: its `ZarrSparseMatrix()` no longer transposes sparse matrices, so anndataR no longer transposes them back (PR #636).
+- Fix `r_to_py()` and `as_ReticulateAnnData()` dropping the columns of `obs` and `var` when the object has an `X` (PR #638, issue #628).
+- `ReticulateAnnData$new()` numbers missing `obs_names` and `var_names` `"1"`, `"2"`, ... as `AnnData()` does, instead of `"cell1"`/`"gene1"` with `X` and `"obs1"`/`"var1"` without, and no longer replaces given names such as `"1"`, `"2"` when there is no `X` (PR #638).
 - Write the character columns of data frames (`obs`, `var`, and data frames in `obsm`, `varm` and `uns`) as `nullable-string-array` with `na-value` `"NaN"`, as Python **anndata** does with **pandas** 3. Python **anndata** read a `string-array` column from a Zarr store as an `object` column, and a column with missing values as a `string` column, instead of `str` columns. Character vectors with missing values outside a data frame are written as before. Python **anndata** older than 0.11 can't read this encoding (PR #635).
 
 # anndataR 1.4.0

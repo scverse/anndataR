@@ -72,7 +72,7 @@ read_elem <- function(
           "Reading backed Zarr elements",
           c("ZarrArray", "DelayedArray"),
           where = "Bioc",
-          version = c("1.1.5", NA)
+          version = c("1.3.3", NA)
         )
       }
       .read_elem_zarr(path, name, backed = backed, ...)
