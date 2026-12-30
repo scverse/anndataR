@@ -10,6 +10,7 @@
 - Require `ZarrArray >= 1.3.3` for backed Zarr reads: its `ZarrSparseMatrix()` no longer transposes sparse matrices, so anndataR no longer transposes them back (PR #636).
 - Fix `r_to_py()` and `as_ReticulateAnnData()` dropping the columns of `obs` and `var` when the object has an `X` (PR #638, issue #628).
 - `ReticulateAnnData$new()` numbers missing `obs_names` and `var_names` `"1"`, `"2"`, ... as `AnnData()` does, instead of `"cell1"`/`"gene1"` with `X` and `"obs1"`/`"var1"` without, and no longer replaces given names such as `"1"`, `"2"` when there is no `X` (PR #638).
+- Write the character columns of data frames (`obs`, `var`, and data frames in `obsm`, `varm` and `uns`) as `nullable-string-array` with `na-value` `"NaN"`, as Python **anndata** does with **pandas** 3. Python **anndata** read a `string-array` column from a Zarr store as an `object` column, and a column with missing values as a `string` column, instead of `str` columns. Character vectors with missing values outside a data frame are written as before. Python **anndata** older than 0.11 can't read this encoding (PR #635).
 
 # anndataR 1.4.0
 

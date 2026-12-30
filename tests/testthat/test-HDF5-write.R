@@ -225,6 +225,7 @@ test_that("Writing H5AD nullable strings works", {
   )
   expect_true(all(c("encoding-type", "encoding-version") %in% names(attrs)))
   expect_equal(attrs[["encoding-type"]], "nullable-string-array")
+  expect_equal(attrs[["na-value"]], "NA")
 
   array <- read_h5ad_nullable_string(hdf5_file, "nullable_string")
   expect_equal(array, nullable)
@@ -410,6 +411,30 @@ test_that("Writing H5AD data frames works", {
   expect_true(all(c("_index", "column-order") %in% names(attrs)))
   expect_equal(attrs[["_index"]], "_index")
   expect_identical(as.vector(attrs[["column-order"]]), c("Letters", "Numbers"))
+})
+
+test_that("Writing H5AD data frames writes strings as pandas does", {
+  df <- data.frame(Letters = letters[1:5], row.names = LETTERS[1:5])
+  write_h5ad_element(df, hdf5_file, "dataframe_strings")
+
+  # a string column is a nullable string array, also without missing values
+  hdf5_file$open_and_defer_close()
+  attrs <- rhdf5::h5readAttributes(
+    hdf5_file$handle,
+    "dataframe_strings/Letters",
+    native = FALSE
+  )
+  expect_equal(attrs[["encoding-type"]], "nullable-string-array")
+  expect_equal(attrs[["na-value"]], "NaN")
+
+  attrs <- rhdf5::h5readAttributes(
+    hdf5_file$handle,
+    "dataframe_strings/_index",
+    native = FALSE
+  )
+  expect_equal(attrs[["encoding-type"]], "string-array")
+
+  expect_identical(read_h5ad_element(hdf5_file, "dataframe_strings"), df)
 })
 
 test_that("writing H5AD from SingleCellExperiment works", {
@@ -675,7 +700,7 @@ test_that("write_h5ad() writes length 1 data frame columns and indices as arrays
     read_h5ad_encoding(HDF5File$new(file), key)$type
   }
   expect_equal(encoding("obs/_index"), "string-array")
-  expect_equal(encoding("obs/ct"), "string-array")
+  expect_equal(encoding("obs/ct"), "nullable-string-array")
   expect_equal(encoding("obs/n"), "array")
   expect_equal(encoding("obs/x"), "array")
   expect_equal(encoding("obs/flag"), "array")

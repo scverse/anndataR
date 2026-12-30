@@ -14,6 +14,9 @@
 #' @param stop_on_error Whether to stop on error or generate a warning instead
 #' @param force_array Whether to always write length-1 character, numeric and
 #'   logical values as arrays instead of scalars (e.g. for data frame columns)
+#' @param nullable_strings Whether to write character vectors the way pandas
+#'   writes the string columns of a data frame: always as nullable string
+#'   arrays, with `NaN` as the missing value
 #' @param ... Additional arguments passed to writing functions
 #'
 #' @noRd
@@ -31,6 +34,7 @@ write_h5ad_element <- function(
   chunk_size = "auto",
   stop_on_error = FALSE,
   force_array = FALSE,
+  nullable_strings = FALSE,
   ...
 ) {
   compression <- match.arg(compression)
@@ -67,7 +71,9 @@ write_h5ad_element <- function(
       }
     } else if (is.character(value)) {
       # Character values
-      if (anyNA(value) && length(dim(value)) <= 1) {
+      if (nullable_strings && length(dim(value)) <= 1) {
+        function(...) write_h5ad_nullable_string(..., na_value = "NaN")
+      } else if (anyNA(value) && length(dim(value)) <= 1) {
         write_h5ad_nullable_string
       } else if (!force_array && length(value) == 1 && !is.matrix(value)) {
         write_h5ad_string_scalar
@@ -448,6 +454,9 @@ write_h5ad_nullable_integer <- function(
 #' @param compression The compression to use when writing the element. Can be
 #' one of `"none"`, `"gzip"`, `"lzf"` or `"zstd"`.
 #' @param version Encoding version of the element to write
+#' @param na_value The missing value Python reads the array with: `"NA"` for
+#'   `pd.NA`, the default of a pandas string array, or `"NaN"`, the default
+#'   of a string column
 # nolint start: object_length_linter
 write_h5ad_nullable_string <- function(
   value,
@@ -455,9 +464,12 @@ write_h5ad_nullable_string <- function(
   name,
   compression,
   chunk_size = "auto",
-  version = "0.1.0"
+  version = "0.1.0",
+  na_value = c("NA", "NaN")
 ) {
   # nolint end: object_length_linter
+  na_value <- match.arg(na_value)
+
   value_no_na <- value
   value_no_na[is.na(value_no_na)] <- ""
 
@@ -487,7 +499,7 @@ write_h5ad_nullable_string <- function(
     hdf5_file,
     name,
     "na-value",
-    "NA",
+    na_value,
     is_scalar = TRUE
   )
 }
@@ -765,7 +777,8 @@ write_h5ad_data_frame <- function(
       paste0(name, "/", col),
       compression,
       chunk_size = chunk_size,
-      force_array = TRUE
+      force_array = TRUE,
+      nullable_strings = TRUE
     )
   }
 

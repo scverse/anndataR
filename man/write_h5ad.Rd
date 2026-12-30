@@ -90,6 +90,14 @@ written at all). To disable this behaviour, set
 \code{option(anndataR.write_null = FALSE)}. This may be required to allow the file
 to be read by older versions of Python \strong{anndata}.
 }
+
+\subsection{String columns}{
+
+Character columns of data frames (\code{obs}, \code{var}, and data frames in \code{obsm},
+\code{varm} and \code{uns}) are written as \code{nullable-string-array}, as Python
+\strong{anndata} does with \strong{pandas} 3. Python \strong{anndata} older than 0.11 can't
+read this encoding.
+}
 }
 \examples{
 adata <- AnnData(
