@@ -1005,3 +1005,24 @@ for (zarr_format in c(2, 3)) {
     }
   )
 }
+
+test_that("write_zarr() works on backed objects", {
+  adata <- AnnData(
+    X = matrix(rnorm(24), 6, 4),
+    obs = data.frame(row.names = paste0("cell", 1:6)),
+    var = data.frame(row.names = paste0("gene", 1:4))
+  )
+  h5ad <- withr::local_tempfile(fileext = ".h5ad")
+  write_h5ad(adata, h5ad)
+
+  backed <- read_h5ad(h5ad, as = "HDF5AnnData", backed = TRUE)
+  zarr_backed <- withr::local_tempfile(fileext = ".zarr")
+
+  expect_no_error(
+    write_zarr(backed, zarr_backed)
+  )
+  expect_identical(
+    read_zarr(zarr_backed),
+    read_h5ad(h5ad)
+  )
+})

@@ -75,7 +75,7 @@ write_zarr_element <- function(
       } else {
         write_zarr_string_array
       }
-    } else if (is.numeric(value) || inherits(value, "denseMatrix")) {
+    } else if (type(value) %in% c("double", "integer")) {
       # Numeric values
       if (!force_array && length(value) == 1 && !is.matrix(value)) {
         write_zarr_numeric_scalar
@@ -84,7 +84,7 @@ write_zarr_element <- function(
       } else {
         write_zarr_dense_array
       }
-    } else if (is.logical(value)) {
+    } else if (type(value) == "logical") {
       # Logical values
       if (anyNA(value) && length(dim(value)) >= 2) {
         cli_abort(
