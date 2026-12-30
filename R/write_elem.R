@@ -133,6 +133,7 @@ write_elem <- function(
       is_adata,
       function(path) hdf5_node_info(hdf5_file, path),
       hdf5_file$path,
+      format = "h5ad",
       call = call
     )
   }
@@ -195,6 +196,7 @@ write_elem <- function(
     is_adata,
     function(path) zarr_node_info(store, path),
     store,
+    format = "zarr",
     call = call
   )
 

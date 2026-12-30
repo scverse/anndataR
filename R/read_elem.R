@@ -72,7 +72,7 @@ read_elem <- function(
           "Reading backed Zarr elements",
           c("ZarrArray", "DelayedArray"),
           where = "Bioc",
-          version = c("1.1.5", NA)
+          version = c("1.3.3", NA)
         )
       }
       .read_elem_zarr(path, name, backed = backed, ...)
@@ -189,6 +189,51 @@ check_elem_name <- function(name, call = rlang::caller_env()) {
   if (!rlang::is_string(name) || is.na(name)) {
     cli_abort(
       "{.arg name} must be a single string, not {.obj_type_friendly {name}}",
+      call = call
+    )
+  }
+
+  invisible(name)
+}
+
+#' Check an element path for unsafe segments
+#'
+#' Element names and the keys of mappings and data frames become path segments
+#' on disk, so a path such as `"uns/results"` is split on `/` and checked before
+#' anything is written or deleted. The rules follow Python **anndata**:
+#'
+#' - Zarr: no segment may be `"."` or `".."`. A store is a directory tree, so a
+#'   key like `".."` points outside the element, and the writer deletes its
+#'   target before writing (`unlink("store/obs/../..")`).
+#' - H5AD: no segment may be `"."`, which HDF5 resolves to the group itself: the
+#'   value can't be written, and a data frame column named `"."` makes the whole
+#'   data frame unreadable. `".."` is an ordinary link name in HDF5 and is
+#'   allowed, as in Python **anndata**.
+#'
+#' A leading `/` (an absolute path within the file, as `write_elem()` builds for
+#' H5AD) is allowed.
+#'
+#' @param name The element path to check
+#' @param format The storage format, `"h5ad"` or `"zarr"`
+#' @param call The calling environment, used in error messages
+#'
+#' @return `name` (invisibly)
+#'
+#' @noRd
+check_element_path <- function(name, format, call = rlang::caller_env()) {
+  format <- match.arg(format, c("h5ad", "zarr"))
+  forbidden <- if (format == "zarr") c(".", "..") else "."
+
+  segments <- strsplit(name, "/", fixed = TRUE)[[1]]
+  if (any(segments %in% forbidden)) {
+    hint <- paste(
+      "Path segments in",
+      if (format == "zarr") "a Zarr store" else "an H5AD file",
+      "cannot be {.or {.val {forbidden}}}"
+    )
+    cli_abort(
+      c("{.val {name}} is not a valid element path", "i" = hint),
+      class = "anndataR_error_not_writable",
       call = call
     )
   }

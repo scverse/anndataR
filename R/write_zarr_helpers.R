@@ -49,6 +49,11 @@ write_zarr_element <- function(
 ) {
   compression <- match.arg(compression)
 
+  # Reject keys that would escape the element before any path is built or
+  # deleted (see the unlink() below): a key like ".." in uns or a data frame
+  # column would otherwise remove directories outside the store.
+  check_element_path(name, "zarr")
+
   # Sparse matrices
   write_fun <-
     if (is.null(value)) {
@@ -235,7 +240,8 @@ write_zarr_dense_array <- function(
     compression,
     zarr_format = zarr_format,
     chunk_size = chunk_size,
-    element_bytes = element_bytes
+    element_bytes = element_bytes,
+    data_type = if (is.integer(value)) "int64"
   )
 
   # Write attributes
@@ -386,7 +392,8 @@ write_zarr_nullable_integer <- function(
     value_no_na,
     compression,
     zarr_format = zarr_format,
-    chunk_size = chunk_size
+    chunk_size = chunk_size,
+    data_type = "int64"
   )
   zarr_write_compressed(
     store,
@@ -581,7 +588,7 @@ write_zarr_string_scalar <- function(
   version = "0.2.0"
 ) {
   # Write scalar
-  zarr_write_compressed(store, name, value, compression, zarr_format)
+  write_zarr_scalar(store, name, value, compression, zarr_format)
 
   # Write attributes
   write_zarr_encoding(store, name, "string", version, zarr_format)
@@ -605,7 +612,7 @@ write_zarr_numeric_scalar <- function(
   version = "0.2.0"
 ) {
   # Write scalar
-  zarr_write_compressed(store, name, value, compression, zarr_format)
+  write_zarr_scalar(store, name, value, compression, zarr_format)
 
   # Write attributes
   write_zarr_encoding(store, name, "numeric-scalar", version, zarr_format)
@@ -822,6 +829,9 @@ write_empty_zarr <- function(
 #'
 #' @inheritParams write_zarr_element
 #' @inheritParams write_zarr_encoding version
+#' @param data_type Data type to write, see [Rarr::write_zarr_array()]. By
+#'   default integers are written as int32, as rhdf5 does, and other values in
+#'   the type Rarr chooses for their storage mode.
 #'
 #' @noRd
 #'
@@ -844,16 +854,19 @@ zarr_write_compressed <- function(
   ),
   zarr_format,
   chunk_size = "auto",
-  element_bytes = NULL
+  element_bytes = NULL,
+  data_type = NULL
 ) {
   dims <- dim(value) %||% length(value)
   data <- array(data = value, dim = dims)
 
-  # TODO: Rarr warns that the chunks are larger than the array when a dimension
-  # is empty. Can be removed after
-  # https://github.com/Huber-group-EMBL/Rarr/pull/297 is released
-  handle_warnings <- if (any(dims == 0)) suppressWarnings else identity
+  # Without a data type, Rarr writes integers in the narrowest type that holds
+  # the values, e.g. uint8, and Python computes in the type it reads
+  if (is.null(data_type)) {
+    data_type <- if (is.integer(data)) "int32" else storage.mode(data)
+  }
 
+  # Rarr requires strictly positive chunk dimensions
   Rarr::write_zarr_array(
     data,
     zarr_array_path = file.path(store, name),
@@ -861,13 +874,41 @@ zarr_write_compressed <- function(
       dims,
       storage.mode(data),
       chunk_size,
-      element_bytes = element_bytes
+      # the size of the type written, e.g. 8 bytes for integers written as int64
+      element_bytes = element_bytes %||%
+        switch(data_type, int64 = 8L, int32 = 4L)
     ),
-    order = if (length(dims) > 0) "C" else "F",
+    data_type = data_type,
     compressor = .get_compressor(compression),
     zarr_version = zarr_format
-  ) |>
-    handle_warnings()
+  )
+}
+
+#' Write Zarr scalar
+#'
+#' Write a scalar to a Zarr store as a 0-dimensional array, with shape `[]`,
+#' as Python **anndata** does.
+#'
+#' @inheritParams write_zarr_element
+#'
+#' @noRd
+write_zarr_scalar <- function(store, name, value, compression, zarr_format) {
+  # TODO: Rarr::write_zarr_array() can't write a 0-dimensional array, so create
+  # it empty and fill it. Switch to Rarr's own scalar writer once there is one
+  # (https://github.com/Huber-group-EMBL/Rarr/issues/293).
+  Rarr::create_empty_zarr_array(
+    zarr_array_path = file.path(store, name),
+    dim = integer(0L),
+    chunk_dim = integer(0L),
+    data_type = if (is.integer(value)) "int64" else storage.mode(value),
+    compressor = .get_compressor(compression),
+    zarr_version = zarr_format
+  )
+  Rarr::update_zarr_array(
+    zarr_array_path = file.path(store, name),
+    x = value,
+    index = list(1L)
+  )
 }
 
 #' Get Zarr compressor

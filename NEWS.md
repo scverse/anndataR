@@ -1,4 +1,17 @@
-# anndataR 1.3.6
+# anndataR 1.5.1
+
+- Add `"zstd"` as a `compression` option in `write_h5ad()`, and require `rhdf5 >= 2.59.1`. Python **anndata** can only read zstd-compressed H5AD files after `import hdf5plugin` (PR #604).
+- Require `Rarr >= 2.3.17` and stop passing its deprecated `order` argument, whose warning made every Zarr write noisy. Writing an empty integer array no longer warns either. Rarr now writes Zarr v2 arrays in column-major (`"F"`) order and Zarr v3 arrays in row-major (`"C"`) order; Python **anndata** reads both (PR #625, PR #615, Huber-group-EMBL/Rarr#352).
+- Fix `write_zarr()` deleting data outside the store, such as the other tables in a SpatialData store, when a key in `uns`, a column name or a `write_elem()` name has a `..` segment. Such names now raise an error, as in Python **anndata**: `.` and `..` segments for Zarr, and `.` segments for H5AD, which made the element unreadable (PR #627).
+- Fix `write_zarr()` writing scalars as arrays of length 1, which Python **anndata** read back as 1-element arrays, e.g. the string `"['abc']"` instead of `"abc"`; scalars are now 0-dimensional arrays with shape `[]` (PR #615, issue #608).
+- Fix `as_AnnData()` failing on a `SingleCellExperiment` with `DelayedArray` assays, such as one created from a backed `AnnData`, with `DelayedArray >= 0.41.1`, which no longer exports `t()` (PR #629).
+- Compare values, shapes and data types in the roundtrip tests where Python **anndata** reads what anndataR wrote: `expect_equal_py()` only compared the Python type. The differences this brings up are recorded in `inst/known_issues.yaml` (PR #633).
+- Fix `write_zarr()` writing integers in the narrowest type that holds the values, e.g. uint8 for `c(200L, 100L)`. Python computes in the type it reads, so adding such an array to itself gave 144 and 200. Integers are now written as int64 and the indices of sparse matrices as int32, as `write_h5ad()` does (PR #634).
+- Require `ZarrArray >= 1.3.3` for backed Zarr reads: its `ZarrSparseMatrix()` no longer transposes sparse matrices, so anndataR no longer transposes them back (PR #636).
+- Fix `r_to_py()` and `as_ReticulateAnnData()` dropping the columns of `obs` and `var` when the object has an `X` (PR #638, issue #628).
+- `ReticulateAnnData$new()` numbers missing `obs_names` and `var_names` `"1"`, `"2"`, ... as `AnnData()` does, instead of `"cell1"`/`"gene1"` with `X` and `"obs1"`/`"var1"` without, and no longer replaces given names such as `"1"`, `"2"` when there is no `X` (PR #638).
+
+# anndataR 1.4.0
 
 - Add `read_elem()` and `write_elem()` for reading and writing single elements of H5AD files and Zarr stores (PR #582, issue #566).
 - Fix `read_h5ad()` and `read_zarr()` losing a whole element, e.g. all of `uns`, when one of its items can't be read. That item is now skipped with a warning naming it (PR #582, issue #583).

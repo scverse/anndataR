@@ -367,7 +367,7 @@ ZarrAnnData <- R6::R6Class(
       zarr_format = NULL,
       chunk_size = "auto"
     ) {
-      check_requires("ZarrAnnData", "Rarr", where = "Bioc", version = "2.1.59")
+      check_requires("ZarrAnnData", "Rarr", where = "Bioc", version = "2.3.13")
       check_chunk_size(chunk_size)
 
       compression <- match.arg(compression)
@@ -407,7 +407,7 @@ ZarrAnnData <- R6::R6Class(
             "Reading a backed ZarrAnnData",
             c("ZarrArray", "DelayedArray"),
             where = "Bioc",
-            version = c("1.1.5", NA)
+            version = c("1.3.3", NA)
           )
         }
 

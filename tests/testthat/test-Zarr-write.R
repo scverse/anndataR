@@ -1,4 +1,4 @@
-skip_if_not_installed("Rarr", minimum_version = "2.1.59")
+skip_if_not_installed("Rarr", minimum_version = "2.3.13")
 
 for (zarr_format in c(2, 3)) {
   # set version
@@ -658,7 +658,7 @@ test_that("write_zarr() chunks obs columns as Python anndata does", {
   write_zarr(adata, store)
 
   # expected values from zarr.core.chunk_grids._guess_chunks() with the item
-  # size Python anndata writes: strings 1, int8 codes, bool, int32, float64
+  # size Python anndata writes: strings 1, int8 codes, bool, int64, float64
   chunk_dim <- function(name) {
     unlist(
       Rarr::zarr_overview(
@@ -670,7 +670,7 @@ test_that("write_zarr() chunks obs columns as Python anndata does", {
   expect_equal(chunk_dim("obs/_index"), 150000L)
   expect_equal(chunk_dim("obs/type/codes"), 150000L)
   expect_equal(chunk_dim("obs/flag"), 150000L)
-  expect_equal(chunk_dim("obs/count"), 75000L)
+  expect_equal(chunk_dim("obs/count"), 37500L)
   expect_equal(chunk_dim("obs/score"), 37500L)
 })
 
@@ -978,6 +978,20 @@ for (zarr_format in c(2, 3)) {
   )
 }
 
+generate_scalar_adata <- function() {
+  AnnData(
+    X = matrix(0, nrow = 1, ncol = 2),
+    obs = data.frame(row.names = "c1"),
+    var = data.frame(row.names = c("g1", "g2")),
+    uns = list(
+      double = 1.0,
+      integer = 1L,
+      logical = TRUE,
+      character = "hello"
+    )
+  )
+}
+
 for (zarr_format in c(2, 3)) {
   test_that(
     paste0(
@@ -1002,6 +1016,29 @@ for (zarr_format in c(2, 3)) {
   )
 }
 
+for (zarr_format in c(2, 3)) {
+  test_that(
+    paste0(
+      "scalars are written without dimensions (v",
+      zarr_format,
+      ")"
+    ),
+    {
+      skip_if_no_anndata_py()
+      skip_if_no_zarr()
+      ad <- reticulate::import("anndata", convert = FALSE)
+      store <- withr::local_tempfile(fileext = ".zarr")
+
+      adata <- generate_scalar_adata()
+      write_zarr(adata, store, mode = "w", zarr_format = zarr_format)
+      py_adata <- ad$read_zarr(store)
+      py_uns <- reticulate::py_to_r(py_adata$uns)
+      py_uns <- py_uns[names(adata$uns)]
+      expect_identical(py_uns, adata$uns)
+    }
+  )
+}
+
 test_that("zarr_write_compressed() passes on warnings from Rarr", {
   local_mocked_bindings(
     write_zarr_array = function(...) {
@@ -1017,3 +1054,68 @@ test_that("zarr_write_compressed() passes on warnings from Rarr", {
     "warning from Rarr"
   )
 })
+
+for (zarr_format in c(2, 3)) {
+  test_that(
+    paste0(
+      "integers are written in the types write_h5ad() uses (v",
+      zarr_format,
+      ")"
+    ),
+    {
+      store <- withr::local_tempfile(fileext = ".zarr")
+      counts <- matrix(c(0L, 300L, 2L, 0L, 0L, 70000L), nrow = 3)
+      adata <- AnnData(
+        X = counts,
+        obs = data.frame(
+          integer = c(200L, 100L, 3L),
+          nullable_integer = c(1L, NA, 3L),
+          factor = factor(c("a", "b", NA)),
+          row.names = c("c1", "c2", "c3")
+        ),
+        var = data.frame(row.names = c("g1", "g2")),
+        layers = list(sparse = Matrix::Matrix(counts * 1.0, sparse = TRUE)),
+        uns = list(integer_vector = c(200L, 100L), integer_scalar = 5L)
+      )
+      write_zarr(adata, store, zarr_format = zarr_format)
+
+      data_type <- function(key) {
+        overview <- Rarr::zarr_overview(
+          file.path(store, key),
+          as_data_frame = TRUE
+        )
+        overview$data_type
+      }
+
+      # not the narrowest type that holds the values: Python computes in the
+      # type it reads, so 200 + 200 in an uint8 array is 144
+      for (key in c(
+        "X",
+        "obs/integer",
+        "obs/nullable_integer/values",
+        "obs/factor/codes",
+        "uns/integer_vector",
+        "uns/integer_scalar"
+      )) {
+        expect_identical(data_type(!!key), "int64")
+      }
+      for (key in c("layers/sparse/indices", "layers/sparse/indptr")) {
+        expect_identical(data_type(!!key), "int32")
+      }
+
+      from_zarr <- read_zarr(store)
+      expect_identical(unname(from_zarr$X), counts)
+      expect_identical(from_zarr$obs$integer, adata$obs$integer)
+      expect_identical(
+        from_zarr$obs$nullable_integer,
+        adata$obs$nullable_integer
+      )
+      expect_identical(from_zarr$obs$factor, adata$obs$factor)
+      expect_identical(
+        as.vector(from_zarr$uns$integer_vector),
+        adata$uns$integer_vector
+      )
+      expect_identical(from_zarr$uns$integer_scalar, 5L)
+    }
+  )
+}

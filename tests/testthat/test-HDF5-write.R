@@ -470,6 +470,26 @@ test_that("writing lzf compressed files works", {
   expect_true(file.info(h5ad_file_none)$size > file.info(h5ad_file_lzf)$size)
 })
 
+test_that("writing zstd compressed files works", {
+  dummy <- generate_dataset(100, 200, example = FALSE)
+  non_random_X <- matrix(5, 100, 200) # nolint
+
+  adata <- AnnData(
+    X = non_random_X,
+    obs = dummy$obs,
+    var = dummy$var
+  )
+
+  h5ad_file_none <- withr::local_tempfile(fileext = ".h5ad")
+  h5ad_file_zstd <- withr::local_tempfile(fileext = ".h5ad")
+
+  write_h5ad(adata, h5ad_file_none, compression = "none")
+  adata$write_h5ad(h5ad_file_zstd, compression = "zstd")
+
+  expect_true(file.info(h5ad_file_none)$size > file.info(h5ad_file_zstd)$size)
+  expect_identical(unname(read_h5ad(h5ad_file_zstd)$X), non_random_X)
+})
+
 test_that("write_h5ad() gives consistent hashes", {
   dummy <- generate_dataset(100, 200, example = TRUE, format = "AnnData")
 
