@@ -114,8 +114,8 @@ for (zarr_format in c(2L, 3L)) {
       zarr_format
     ),
     {
-      skip_if_not_installed("Rarr", minimum_version = "2.1.59")
-      skip_if_not_installed("ZarrArray", minimum_version = "1.1.5")
+      skip_if_not_installed("Rarr", minimum_version = "2.3.13")
+      skip_if_not_installed("ZarrArray", minimum_version = "1.3.3")
 
       store <- withr::local_tempfile(fileext = ".zarr")
       write_zarr(adata, store, zarr_format = zarr_format)

@@ -236,7 +236,7 @@ from_SingleCellExperiment <- function(
     as.list(object)
   } else if (inherits(object, "DelayedArray")) {
     if (transpose) {
-      DelayedArray::t(object)
+      t(object)
     } else {
       object
     }

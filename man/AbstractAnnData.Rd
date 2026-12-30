@@ -353,7 +353,7 @@ See \code{\link[=as_HDF5AnnData]{as_HDF5AnnData()}} for more details on the conv
     \if{html}{\out{<div class="r">}}
     \preformatted{AbstractAnnData$as_HDF5AnnData(
   file,
-  compression = c("none", "gzip", "lzf"),
+  compression = c("none", "gzip", "lzf", "zstd"),
   chunk_size = "auto",
   mode = c("w-", "r", "r+", "a", "w", "x"),
   group = "/"
@@ -419,7 +419,7 @@ See \code{\link[=write_h5ad]{write_h5ad()}} for details
     \if{html}{\out{<div class="r">}}
     \preformatted{AbstractAnnData$write_h5ad(
   path,
-  compression = c("none", "gzip", "lzf"),
+  compression = c("none", "gzip", "lzf", "zstd"),
   chunk_size = "auto",
   mode = c("w-", "r", "r+", "a", "w", "x"),
   group = "/"

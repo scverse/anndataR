@@ -1,5 +1,5 @@
-skip_if_not_installed("Rarr", minimum_version = "2.1.59")
-skip_if_not_installed("ZarrArray", minimum_version = "1.1.5")
+skip_if_not_installed("Rarr", minimum_version = "2.3.13")
+skip_if_not_installed("ZarrArray", minimum_version = "1.3.3")
 
 for (zarr_format in c(2, 3)) {
   zarr_zip <- system.file(
@@ -65,7 +65,7 @@ for (zarr_format in c(2, 3)) {
       )
       expect_s4_class(mat, "DelayedMatrix")
       seed <- DelayedArray::seed(mat)
-      expect_s4_class(seed, "CSR_ZarrSparseMatrixSeed")
+      expect_s4_class(seed, "CSC_ZarrSparseMatrixSeed")
       expect_identical(DelayedArray::type(seed), "double")
       expect_true(DelayedArray::is_sparse(seed))
       expect_equal(dim(mat), c(50, 100))
@@ -78,7 +78,7 @@ for (zarr_format in c(2, 3)) {
       )
       expect_s4_class(mat, "DelayedMatrix")
       seed <- DelayedArray::seed(mat)
-      expect_s4_class(seed, "CSC_ZarrSparseMatrixSeed")
+      expect_s4_class(seed, "CSR_ZarrSparseMatrixSeed")
       expect_identical(DelayedArray::type(seed), "double")
       expect_true(DelayedArray::is_sparse(seed))
       expect_equal(dim(mat), c(50, 100))

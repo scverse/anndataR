@@ -278,7 +278,7 @@ AbstractAnnData <- R6::R6Class(
     #' @return An [`HDF5AnnData`] object
     as_HDF5AnnData = function(
       file,
-      compression = c("none", "gzip", "lzf"),
+      compression = c("none", "gzip", "lzf", "zstd"),
       chunk_size = "auto",
       mode = c("w-", "r", "r+", "a", "w", "x"),
       group = "/"
@@ -340,7 +340,7 @@ AbstractAnnData <- R6::R6Class(
     #' @return `path` invisibly
     write_h5ad = function(
       path,
-      compression = c("none", "gzip", "lzf"),
+      compression = c("none", "gzip", "lzf", "zstd"),
       chunk_size = "auto",
       mode = c("w-", "r", "r+", "a", "w", "x"),
       group = "/"

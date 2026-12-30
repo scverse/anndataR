@@ -7,7 +7,10 @@
 #'   [`SeuratObject::Seurat`] object
 #' @param path Path of the file to write to
 #' @param compression The compression algorithm to use when writing the HDF5
-#'   file. Can be one of `"none"`, `"gzip"` or `"lzf"`. Defaults to `"none"`.
+#'   file. Can be one of `"none"`, `"gzip"`, `"lzf"` or `"zstd"`. Defaults to
+#'   `"none"`. h5py doesn't include the zstd filter: to read a zstd-compressed
+#'   file in Python, install the **hdf5plugin** package and run
+#'   `import hdf5plugin` before reading it.
 #' @param chunk_size The target chunk size in bytes to use when writing HDF5
 #'   datasets. When `"auto"` (default), the chunk size is determined
 #'   automatically using an algorithm that mimics h5py's auto-chunking
@@ -122,7 +125,7 @@
 write_h5ad <- function(
   object,
   path,
-  compression = c("none", "gzip", "lzf"),
+  compression = c("none", "gzip", "lzf", "zstd"),
   chunk_size = "auto",
   mode = c("w-", "r", "r+", "a", "w", "x"),
   group = "/",
