@@ -10,6 +10,7 @@
 - Require `ZarrArray >= 1.3.3` for backed Zarr reads: its `ZarrSparseMatrix()` no longer transposes sparse matrices, so anndataR no longer transposes them back (PR #636).
 - Fix `r_to_py()` and `as_ReticulateAnnData()` dropping the columns of `obs` and `var` when the object has an `X` (PR #638, issue #628).
 - `ReticulateAnnData$new()` numbers missing `obs_names` and `var_names` `"1"`, `"2"`, ... as `AnnData()` does, instead of `"cell1"`/`"gene1"` with `X` and `"obs1"`/`"var1"` without, and no longer replaces given names such as `"1"`, `"2"` when there is no `X` (PR #638).
+- Don't read backed `obsm` matrices into memory when guessing the mapping in `as_SingleCellExperiment()` and `as_Seurat()` (PR #602).
 
 # anndataR 1.4.0
 
