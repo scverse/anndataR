@@ -2,11 +2,16 @@ name: Test R-universe
 
 on:
   push:
+    branches:
+      - devel
   pull_request:
 
 jobs:
   build:
     name: R-universe testing
+    ## bioc.r-universe.dev builds against Bioconductor devel, which a
+    ## `RELEASE_x_y` branch doesn't target; R-CMD-check-bioc checks those.
+    if: ${{ !startsWith(github.base_ref || github.ref_name, 'RELEASE_') }}
     uses: r-universe-org/workflows/.github/workflows/build.yml@v3
     with:
       universe: bioc
